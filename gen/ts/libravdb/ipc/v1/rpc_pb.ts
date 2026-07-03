@@ -1136,6 +1136,11 @@ export class AssembleConfigOverrides extends Message<AssembleConfigOverrides> {
    */
   section7AuthorityAccessWeight?: number;
 
+  /**
+   * @generated from field: optional double section7_temporal_anchor_weight = 33;
+   */
+  section7TemporalAnchorWeight?: number;
+
   constructor(data?: PartialMessage<AssembleConfigOverrides>) {
     super();
     proto3.util.initPartial(data, this);
@@ -1176,6 +1181,7 @@ export class AssembleConfigOverrides extends Message<AssembleConfigOverrides> {
     { no: 30, name: "section7_authority_salience_weight", kind: "scalar", T: 1 /* ScalarType.DOUBLE */, opt: true },
     { no: 31, name: "section7_recency_access_lambda", kind: "scalar", T: 1 /* ScalarType.DOUBLE */, opt: true },
     { no: 32, name: "section7_authority_access_weight", kind: "scalar", T: 1 /* ScalarType.DOUBLE */, opt: true },
+    { no: 33, name: "section7_temporal_anchor_weight", kind: "scalar", T: 1 /* ScalarType.DOUBLE */, opt: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AssembleConfigOverrides {
