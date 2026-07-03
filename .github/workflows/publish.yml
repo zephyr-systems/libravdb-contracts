@@ -36,6 +36,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Regenerate bindings
+        run: pnpm generate
+
+      - name: Verify clean generation
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Error: generation produced uncommitted changes — run scripts/bump-version.sh locally"
+            git diff --stat
+            exit 1
+          fi
+
       - name: Build
         run: pnpm build
 

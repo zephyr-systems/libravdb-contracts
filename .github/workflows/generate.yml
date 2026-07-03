@@ -51,6 +51,9 @@ jobs:
       - name: Generate
         run: pnpm generate
 
+      - name: Build TypeScript
+        run: pnpm build
+
       - name: Check for changes
         id: git-diff
         run: |
