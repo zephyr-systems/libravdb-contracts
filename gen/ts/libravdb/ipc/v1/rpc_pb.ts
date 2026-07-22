@@ -5730,3 +5730,140 @@ export class QueryRawSessionResponse extends Message<QueryRawSessionResponse> {
   }
 }
 
+/**
+ * @generated from message libravdb.ipc.v1.ExportDatabaseRequest
+ */
+export class ExportDatabaseRequest extends Message<ExportDatabaseRequest> {
+  /**
+   * optional, empty = all collections
+   *
+   * @generated from field: string collection = 1;
+   */
+  collection = "";
+
+  constructor(data?: PartialMessage<ExportDatabaseRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "libravdb.ipc.v1.ExportDatabaseRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "collection", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportDatabaseRequest {
+    return new ExportDatabaseRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportDatabaseRequest {
+    return new ExportDatabaseRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseRequest {
+    return new ExportDatabaseRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: ExportDatabaseRequest | PlainMessage<ExportDatabaseRequest> | undefined, b: ExportDatabaseRequest | PlainMessage<ExportDatabaseRequest> | undefined): boolean {
+    return proto3.util.equals(ExportDatabaseRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message libravdb.ipc.v1.ExportDatabaseRecord
+ */
+export class ExportDatabaseRecord extends Message<ExportDatabaseRecord> {
+  /**
+   * @generated from field: string collection = 1;
+   */
+  collection = "";
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id = "";
+
+  /**
+   * @generated from field: repeated float vector = 3;
+   */
+  vector: number[] = [];
+
+  /**
+   * @generated from field: bytes metadata_json = 4;
+   */
+  metadataJson = new Uint8Array(0);
+
+  /**
+   * @generated from field: uint64 version = 5;
+   */
+  version = protoInt64.zero;
+
+  constructor(data?: PartialMessage<ExportDatabaseRecord>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "libravdb.ipc.v1.ExportDatabaseRecord";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "collection", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "vector", kind: "scalar", T: 2 /* ScalarType.FLOAT */, repeated: true },
+    { no: 4, name: "metadata_json", kind: "scalar", T: 12 /* ScalarType.BYTES */ },
+    { no: 5, name: "version", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportDatabaseRecord {
+    return new ExportDatabaseRecord().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportDatabaseRecord {
+    return new ExportDatabaseRecord().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseRecord {
+    return new ExportDatabaseRecord().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: ExportDatabaseRecord | PlainMessage<ExportDatabaseRecord> | undefined, b: ExportDatabaseRecord | PlainMessage<ExportDatabaseRecord> | undefined): boolean {
+    return proto3.util.equals(ExportDatabaseRecord, a, b);
+  }
+}
+
+/**
+ * @generated from message libravdb.ipc.v1.ExportDatabaseResponse
+ */
+export class ExportDatabaseResponse extends Message<ExportDatabaseResponse> {
+  /**
+   * @generated from field: repeated libravdb.ipc.v1.ExportDatabaseRecord records = 1;
+   */
+  records: ExportDatabaseRecord[] = [];
+
+  constructor(data?: PartialMessage<ExportDatabaseResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "libravdb.ipc.v1.ExportDatabaseResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "records", kind: "message", T: ExportDatabaseRecord, repeated: true },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportDatabaseResponse {
+    return new ExportDatabaseResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportDatabaseResponse {
+    return new ExportDatabaseResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseResponse {
+    return new ExportDatabaseResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: ExportDatabaseResponse | PlainMessage<ExportDatabaseResponse> | undefined, b: ExportDatabaseResponse | PlainMessage<ExportDatabaseResponse> | undefined): boolean {
+    return proto3.util.equals(ExportDatabaseResponse, a, b);
+  }
+}
+

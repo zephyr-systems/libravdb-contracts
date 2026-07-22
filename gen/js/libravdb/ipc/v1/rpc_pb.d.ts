@@ -3117,4 +3117,73 @@ export declare class QueryRawSessionResponse extends Message<QueryRawSessionResp
     static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): QueryRawSessionResponse;
     static equals(a: QueryRawSessionResponse | PlainMessage<QueryRawSessionResponse> | undefined, b: QueryRawSessionResponse | PlainMessage<QueryRawSessionResponse> | undefined): boolean;
 }
+/**
+ * @generated from message libravdb.ipc.v1.ExportDatabaseRequest
+ */
+export declare class ExportDatabaseRequest extends Message<ExportDatabaseRequest> {
+    /**
+     * optional, empty = all collections
+     *
+     * @generated from field: string collection = 1;
+     */
+    collection: string;
+    constructor(data?: PartialMessage<ExportDatabaseRequest>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.ExportDatabaseRequest";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportDatabaseRequest;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportDatabaseRequest;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseRequest;
+    static equals(a: ExportDatabaseRequest | PlainMessage<ExportDatabaseRequest> | undefined, b: ExportDatabaseRequest | PlainMessage<ExportDatabaseRequest> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.ExportDatabaseRecord
+ */
+export declare class ExportDatabaseRecord extends Message<ExportDatabaseRecord> {
+    /**
+     * @generated from field: string collection = 1;
+     */
+    collection: string;
+    /**
+     * @generated from field: string id = 2;
+     */
+    id: string;
+    /**
+     * @generated from field: repeated float vector = 3;
+     */
+    vector: number[];
+    /**
+     * @generated from field: bytes metadata_json = 4;
+     */
+    metadataJson: Uint8Array<ArrayBuffer>;
+    /**
+     * @generated from field: uint64 version = 5;
+     */
+    version: bigint;
+    constructor(data?: PartialMessage<ExportDatabaseRecord>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.ExportDatabaseRecord";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportDatabaseRecord;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportDatabaseRecord;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseRecord;
+    static equals(a: ExportDatabaseRecord | PlainMessage<ExportDatabaseRecord> | undefined, b: ExportDatabaseRecord | PlainMessage<ExportDatabaseRecord> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.ExportDatabaseResponse
+ */
+export declare class ExportDatabaseResponse extends Message<ExportDatabaseResponse> {
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.ExportDatabaseRecord records = 1;
+     */
+    records: ExportDatabaseRecord[];
+    constructor(data?: PartialMessage<ExportDatabaseResponse>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.ExportDatabaseResponse";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportDatabaseResponse;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportDatabaseResponse;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseResponse;
+    static equals(a: ExportDatabaseResponse | PlainMessage<ExportDatabaseResponse> | undefined, b: ExportDatabaseResponse | PlainMessage<ExportDatabaseResponse> | undefined): boolean;
+}
 //# sourceMappingURL=rpc_pb.d.ts.map

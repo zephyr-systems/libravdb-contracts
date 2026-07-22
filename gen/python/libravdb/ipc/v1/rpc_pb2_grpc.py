@@ -134,6 +134,11 @@ class LibravDBStub(object):
                 request_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.FlushNamespaceRequest.SerializeToString,
                 response_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.FlushNamespaceResponse.FromString,
                 _registered_method=True)
+        self.ExportDatabase = channel.unary_unary(
+                '/libravdb.ipc.v1.LibravDB/ExportDatabase',
+                request_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.ExportDatabaseRequest.SerializeToString,
+                response_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.ExportDatabaseResponse.FromString,
+                _registered_method=True)
         self.Delete = channel.unary_unary(
                 '/libravdb.ipc.v1.LibravDB/Delete',
                 request_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.DeleteRequest.SerializeToString,
@@ -369,6 +374,13 @@ class LibravDBServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ExportDatabase(self, request, context):
+        """Export
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def Delete(self, request, context):
         """Delete
         """
@@ -589,6 +601,11 @@ def add_LibravDBServicer_to_server(servicer, server):
                     servicer.FlushNamespace,
                     request_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.FlushNamespaceRequest.FromString,
                     response_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.FlushNamespaceResponse.SerializeToString,
+            ),
+            'ExportDatabase': grpc.unary_unary_rpc_method_handler(
+                    servicer.ExportDatabase,
+                    request_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.ExportDatabaseRequest.FromString,
+                    response_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.ExportDatabaseResponse.SerializeToString,
             ),
             'Delete': grpc.unary_unary_rpc_method_handler(
                     servicer.Delete,
@@ -1297,6 +1314,33 @@ class LibravDB(object):
             '/libravdb.ipc.v1.LibravDB/FlushNamespace',
             libravdb_dot_ipc_dot_v1_dot_rpc__pb2.FlushNamespaceRequest.SerializeToString,
             libravdb_dot_ipc_dot_v1_dot_rpc__pb2.FlushNamespaceResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ExportDatabase(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/libravdb.ipc.v1.LibravDB/ExportDatabase',
+            libravdb_dot_ipc_dot_v1_dot_rpc__pb2.ExportDatabaseRequest.SerializeToString,
+            libravdb_dot_ipc_dot_v1_dot_rpc__pb2.ExportDatabaseResponse.FromString,
             options,
             channel_credentials,
             insecure,

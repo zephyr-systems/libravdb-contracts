@@ -1239,3 +1239,29 @@ class QueryRawSessionResponse(_message.Message):
     MESSAGES_FIELD_NUMBER: _ClassVar[int]
     messages: _containers.RepeatedCompositeFieldContainer[KernelMessage]
     def __init__(self, messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ...) -> None: ...
+
+class ExportDatabaseRequest(_message.Message):
+    __slots__ = ("collection",)
+    COLLECTION_FIELD_NUMBER: _ClassVar[int]
+    collection: str
+    def __init__(self, collection: _Optional[str] = ...) -> None: ...
+
+class ExportDatabaseRecord(_message.Message):
+    __slots__ = ("collection", "id", "vector", "metadata_json", "version")
+    COLLECTION_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    VECTOR_FIELD_NUMBER: _ClassVar[int]
+    METADATA_JSON_FIELD_NUMBER: _ClassVar[int]
+    VERSION_FIELD_NUMBER: _ClassVar[int]
+    collection: str
+    id: str
+    vector: _containers.RepeatedScalarFieldContainer[float]
+    metadata_json: bytes
+    version: int
+    def __init__(self, collection: _Optional[str] = ..., id: _Optional[str] = ..., vector: _Optional[_Iterable[float]] = ..., metadata_json: _Optional[bytes] = ..., version: _Optional[int] = ...) -> None: ...
+
+class ExportDatabaseResponse(_message.Message):
+    __slots__ = ("records",)
+    RECORDS_FIELD_NUMBER: _ClassVar[int]
+    records: _containers.RepeatedCompositeFieldContainer[ExportDatabaseRecord]
+    def __init__(self, records: _Optional[_Iterable[_Union[ExportDatabaseRecord, _Mapping]]] = ...) -> None: ...

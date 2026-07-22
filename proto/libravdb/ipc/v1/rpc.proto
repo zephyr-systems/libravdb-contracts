@@ -860,6 +860,9 @@ service LibravDB {
   rpc ExportMemory(ExportMemoryRequest) returns (ExportMemoryResponse);
   rpc FlushNamespace(FlushNamespaceRequest) returns (FlushNamespaceResponse);
 
+  // Export
+  rpc ExportDatabase(ExportDatabaseRequest) returns (ExportDatabaseResponse);
+
   // Delete
   rpc Delete(DeleteRequest) returns (DeleteResponse);
   rpc DeleteBatch(DeleteBatchRequest) returns (DeleteBatchResponse);
@@ -939,4 +942,20 @@ message ConnectedRecord {
 
 message QueryRawSessionResponse {
   repeated KernelMessage messages = 1;
+}
+
+message ExportDatabaseRequest {
+  string collection = 1; // optional, empty = all collections
+}
+
+message ExportDatabaseRecord {
+  string collection = 1;
+  string id = 2;
+  repeated float vector = 3;
+  bytes metadata_json = 4;
+  uint64 version = 5;
+}
+
+message ExportDatabaseResponse {
+  repeated ExportDatabaseRecord records = 1;
 }

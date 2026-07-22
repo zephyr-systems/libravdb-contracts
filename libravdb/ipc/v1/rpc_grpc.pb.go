@@ -42,6 +42,7 @@ const (
 	LibravDB_ListByMeta_FullMethodName              = "/libravdb.ipc.v1.LibravDB/ListByMeta"
 	LibravDB_ExportMemory_FullMethodName            = "/libravdb.ipc.v1.LibravDB/ExportMemory"
 	LibravDB_FlushNamespace_FullMethodName          = "/libravdb.ipc.v1.LibravDB/FlushNamespace"
+	LibravDB_ExportDatabase_FullMethodName          = "/libravdb.ipc.v1.LibravDB/ExportDatabase"
 	LibravDB_Delete_FullMethodName                  = "/libravdb.ipc.v1.LibravDB/Delete"
 	LibravDB_DeleteBatch_FullMethodName             = "/libravdb.ipc.v1.LibravDB/DeleteBatch"
 	LibravDB_CompactSession_FullMethodName          = "/libravdb.ipc.v1.LibravDB/CompactSession"
@@ -94,6 +95,8 @@ type LibravDBClient interface {
 	// Memory
 	ExportMemory(ctx context.Context, in *ExportMemoryRequest, opts ...grpc.CallOption) (*ExportMemoryResponse, error)
 	FlushNamespace(ctx context.Context, in *FlushNamespaceRequest, opts ...grpc.CallOption) (*FlushNamespaceResponse, error)
+	// Export
+	ExportDatabase(ctx context.Context, in *ExportDatabaseRequest, opts ...grpc.CallOption) (*ExportDatabaseResponse, error)
 	// Delete
 	Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*DeleteResponse, error)
 	DeleteBatch(ctx context.Context, in *DeleteBatchRequest, opts ...grpc.CallOption) (*DeleteBatchResponse, error)
@@ -334,6 +337,15 @@ func (c *libravDBClient) FlushNamespace(ctx context.Context, in *FlushNamespaceR
 	return out, nil
 }
 
+func (c *libravDBClient) ExportDatabase(ctx context.Context, in *ExportDatabaseRequest, opts ...grpc.CallOption) (*ExportDatabaseResponse, error) {
+	out := new(ExportDatabaseResponse)
+	err := c.cc.Invoke(ctx, LibravDB_ExportDatabase_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *libravDBClient) Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*DeleteResponse, error) {
 	out := new(DeleteResponse)
 	err := c.cc.Invoke(ctx, LibravDB_Delete_FullMethodName, in, out, opts...)
@@ -512,6 +524,8 @@ type LibravDBServer interface {
 	// Memory
 	ExportMemory(context.Context, *ExportMemoryRequest) (*ExportMemoryResponse, error)
 	FlushNamespace(context.Context, *FlushNamespaceRequest) (*FlushNamespaceResponse, error)
+	// Export
+	ExportDatabase(context.Context, *ExportDatabaseRequest) (*ExportDatabaseResponse, error)
 	// Delete
 	Delete(context.Context, *DeleteRequest) (*DeleteResponse, error)
 	DeleteBatch(context.Context, *DeleteBatchRequest) (*DeleteBatchResponse, error)
@@ -610,6 +624,9 @@ func (UnimplementedLibravDBServer) ExportMemory(context.Context, *ExportMemoryRe
 }
 func (UnimplementedLibravDBServer) FlushNamespace(context.Context, *FlushNamespaceRequest) (*FlushNamespaceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FlushNamespace not implemented")
+}
+func (UnimplementedLibravDBServer) ExportDatabase(context.Context, *ExportDatabaseRequest) (*ExportDatabaseResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExportDatabase not implemented")
 }
 func (UnimplementedLibravDBServer) Delete(context.Context, *DeleteRequest) (*DeleteResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
@@ -1086,6 +1103,24 @@ func _LibravDB_FlushNamespace_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LibravDB_ExportDatabase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExportDatabaseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibravDBServer).ExportDatabase(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibravDB_ExportDatabase_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibravDBServer).ExportDatabase(ctx, req.(*ExportDatabaseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _LibravDB_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteRequest)
 	if err := dec(in); err != nil {
@@ -1472,6 +1507,10 @@ var LibravDB_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FlushNamespace",
 			Handler:    _LibravDB_FlushNamespace_Handler,
+		},
+		{
+			MethodName: "ExportDatabase",
+			Handler:    _LibravDB_ExportDatabase_Handler,
 		},
 		{
 			MethodName: "Delete",
