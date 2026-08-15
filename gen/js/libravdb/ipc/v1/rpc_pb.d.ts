@@ -2556,6 +2556,24 @@ export declare class DaemonStatusResponse extends Message<DaemonStatusResponse> 
      * @generated from field: string go_memlimit = 19;
      */
     goMemlimit: string;
+    /**
+     * /gc/heap/live:bytes from the daemon runtime
+     *
+     * @generated from field: uint64 go_heap_live_bytes = 20;
+     */
+    goHeapLiveBytes: bigint;
+    /**
+     * monotonic /gc/heap/allocs:bytes from the daemon runtime
+     *
+     * @generated from field: uint64 go_cumulative_alloc_bytes = 21;
+     */
+    goCumulativeAllocBytes: bigint;
+    /**
+     * monotonic /gc/heap/allocs:objects from the daemon runtime
+     *
+     * @generated from field: uint64 go_cumulative_alloc_objects = 22;
+     */
+    goCumulativeAllocObjects: bigint;
     constructor(data?: PartialMessage<DaemonStatusResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.DaemonStatusResponse";

@@ -4652,6 +4652,27 @@ export class DaemonStatusResponse extends Message<DaemonStatusResponse> {
    */
   goMemlimit = "";
 
+  /**
+   * /gc/heap/live:bytes from the daemon runtime
+   *
+   * @generated from field: uint64 go_heap_live_bytes = 20;
+   */
+  goHeapLiveBytes = protoInt64.zero;
+
+  /**
+   * monotonic /gc/heap/allocs:bytes from the daemon runtime
+   *
+   * @generated from field: uint64 go_cumulative_alloc_bytes = 21;
+   */
+  goCumulativeAllocBytes = protoInt64.zero;
+
+  /**
+   * monotonic /gc/heap/allocs:objects from the daemon runtime
+   *
+   * @generated from field: uint64 go_cumulative_alloc_objects = 22;
+   */
+  goCumulativeAllocObjects = protoInt64.zero;
+
   constructor(data?: PartialMessage<DaemonStatusResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -4679,6 +4700,9 @@ export class DaemonStatusResponse extends Message<DaemonStatusResponse> {
     { no: 17, name: "num_goroutines", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 18, name: "go_gc", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 19, name: "go_memlimit", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 20, name: "go_heap_live_bytes", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+    { no: 21, name: "go_cumulative_alloc_bytes", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+    { no: 22, name: "go_cumulative_alloc_objects", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): DaemonStatusResponse {

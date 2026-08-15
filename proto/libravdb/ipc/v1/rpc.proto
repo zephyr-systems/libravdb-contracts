@@ -725,6 +725,9 @@ message DaemonStatusResponse {
   int32 num_goroutines = 17;       // runtime.NumGoroutine() from daemon
   string go_gc = 18;              // GOGC env value ("100", "off", etc.)
   string go_memlimit = 19;       // GOMEMLIMIT env value ("8GiB", "", etc.)
+  uint64 go_heap_live_bytes = 20;              // /gc/heap/live:bytes from the daemon runtime
+  uint64 go_cumulative_alloc_bytes = 21;       // monotonic /gc/heap/allocs:bytes from the daemon runtime
+  uint64 go_cumulative_alloc_objects = 22;     // monotonic /gc/heap/allocs:objects from the daemon runtime
 }
 
 message EvictTenantRequest {

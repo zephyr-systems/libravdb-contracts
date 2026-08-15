@@ -981,7 +981,7 @@ class DaemonStatusRequest(_message.Message):
     def __init__(self) -> None: ...
 
 class DaemonStatusResponse(_message.Message):
-    __slots__ = ("ok", "version", "uptime", "backend", "global_db_size", "global_db_healthy", "tenants", "cache_size", "cache_max_size", "cache_entries", "cache_hit_rate", "cache_savings", "tenant_mode", "max_open_tenants", "current_open_tenants", "embed_init_secs", "num_goroutines", "go_gc", "go_memlimit")
+    __slots__ = ("ok", "version", "uptime", "backend", "global_db_size", "global_db_healthy", "tenants", "cache_size", "cache_max_size", "cache_entries", "cache_hit_rate", "cache_savings", "tenant_mode", "max_open_tenants", "current_open_tenants", "embed_init_secs", "num_goroutines", "go_gc", "go_memlimit", "go_heap_live_bytes", "go_cumulative_alloc_bytes", "go_cumulative_alloc_objects")
     OK_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
     UPTIME_FIELD_NUMBER: _ClassVar[int]
@@ -1001,6 +1001,9 @@ class DaemonStatusResponse(_message.Message):
     NUM_GOROUTINES_FIELD_NUMBER: _ClassVar[int]
     GO_GC_FIELD_NUMBER: _ClassVar[int]
     GO_MEMLIMIT_FIELD_NUMBER: _ClassVar[int]
+    GO_HEAP_LIVE_BYTES_FIELD_NUMBER: _ClassVar[int]
+    GO_CUMULATIVE_ALLOC_BYTES_FIELD_NUMBER: _ClassVar[int]
+    GO_CUMULATIVE_ALLOC_OBJECTS_FIELD_NUMBER: _ClassVar[int]
     ok: bool
     version: str
     uptime: str
@@ -1020,7 +1023,10 @@ class DaemonStatusResponse(_message.Message):
     num_goroutines: int
     go_gc: str
     go_memlimit: str
-    def __init__(self, ok: bool = ..., version: _Optional[str] = ..., uptime: _Optional[str] = ..., backend: _Optional[str] = ..., global_db_size: _Optional[int] = ..., global_db_healthy: bool = ..., tenants: _Optional[_Iterable[_Union[TenantStatus, _Mapping]]] = ..., cache_size: _Optional[int] = ..., cache_max_size: _Optional[int] = ..., cache_entries: _Optional[int] = ..., cache_hit_rate: _Optional[float] = ..., cache_savings: _Optional[int] = ..., tenant_mode: _Optional[str] = ..., max_open_tenants: _Optional[int] = ..., current_open_tenants: _Optional[int] = ..., embed_init_secs: _Optional[float] = ..., num_goroutines: _Optional[int] = ..., go_gc: _Optional[str] = ..., go_memlimit: _Optional[str] = ...) -> None: ...
+    go_heap_live_bytes: int
+    go_cumulative_alloc_bytes: int
+    go_cumulative_alloc_objects: int
+    def __init__(self, ok: bool = ..., version: _Optional[str] = ..., uptime: _Optional[str] = ..., backend: _Optional[str] = ..., global_db_size: _Optional[int] = ..., global_db_healthy: bool = ..., tenants: _Optional[_Iterable[_Union[TenantStatus, _Mapping]]] = ..., cache_size: _Optional[int] = ..., cache_max_size: _Optional[int] = ..., cache_entries: _Optional[int] = ..., cache_hit_rate: _Optional[float] = ..., cache_savings: _Optional[int] = ..., tenant_mode: _Optional[str] = ..., max_open_tenants: _Optional[int] = ..., current_open_tenants: _Optional[int] = ..., embed_init_secs: _Optional[float] = ..., num_goroutines: _Optional[int] = ..., go_gc: _Optional[str] = ..., go_memlimit: _Optional[str] = ..., go_heap_live_bytes: _Optional[int] = ..., go_cumulative_alloc_bytes: _Optional[int] = ..., go_cumulative_alloc_objects: _Optional[int] = ...) -> None: ...
 
 class EvictTenantRequest(_message.Message):
     __slots__ = ("tenant_key",)
