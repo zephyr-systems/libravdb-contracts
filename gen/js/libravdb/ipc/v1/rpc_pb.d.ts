@@ -459,6 +459,40 @@ export declare class PredictedContext extends Message<PredictedContext> {
      * @generated from field: string reason = 3;
      */
     reason: string;
+    /**
+     * @generated from field: string collection = 4;
+     */
+    collection: string;
+    /**
+     * Ranking score, not a calibrated probability.
+     *
+     * @generated from field: double score = 5;
+     */
+    score: number;
+    /**
+     * @generated from field: string source_kind = 6;
+     */
+    sourceKind: string;
+    /**
+     * @generated from field: uint64 source_generation = 7;
+     */
+    sourceGeneration: bigint;
+    /**
+     * @generated from field: uint64 record_version = 8;
+     */
+    recordVersion: bigint;
+    /**
+     * @generated from field: uint32 horizon = 9;
+     */
+    horizon: number;
+    /**
+     * @generated from field: int64 expires_at_ms = 10;
+     */
+    expiresAtMs: bigint;
+    /**
+     * @generated from field: repeated string evidence_flags = 11;
+     */
+    evidenceFlags: string[];
     constructor(data?: PartialMessage<PredictedContext>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.PredictedContext";
@@ -2146,6 +2180,12 @@ export declare class BeforeTurnKernelRequest extends Message<BeforeTurnKernelReq
      * @generated from field: string query_hint = 8;
      */
     queryHint: string;
+    /**
+     * Only identity and version fields are needed. Text and score are ignored.
+     *
+     * @generated from field: repeated libravdb.ipc.v1.PredictedContext pending_predictions = 9;
+     */
+    pendingPredictions: PredictedContext[];
     constructor(data?: PartialMessage<BeforeTurnKernelRequest>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.BeforeTurnKernelRequest";
@@ -2177,6 +2217,12 @@ export declare class BeforeTurnKernelResponse extends Message<BeforeTurnKernelRe
      * @generated from field: bool cross_session_recall_triggered = 4;
      */
     crossSessionRecallTriggered: boolean;
+    /**
+     * Zero-based positions in this request's pending_predictions.
+     *
+     * @generated from field: repeated uint32 validated_prediction_indices = 5;
+     */
+    validatedPredictionIndices: number[];
     constructor(data?: PartialMessage<BeforeTurnKernelResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.BeforeTurnKernelResponse";

@@ -666,6 +666,40 @@ export class PredictedContext extends Message {
      * @generated from field: string reason = 3;
      */
     reason = "";
+    /**
+     * @generated from field: string collection = 4;
+     */
+    collection = "";
+    /**
+     * Ranking score, not a calibrated probability.
+     *
+     * @generated from field: double score = 5;
+     */
+    score = 0;
+    /**
+     * @generated from field: string source_kind = 6;
+     */
+    sourceKind = "";
+    /**
+     * @generated from field: uint64 source_generation = 7;
+     */
+    sourceGeneration = protoInt64.zero;
+    /**
+     * @generated from field: uint64 record_version = 8;
+     */
+    recordVersion = protoInt64.zero;
+    /**
+     * @generated from field: uint32 horizon = 9;
+     */
+    horizon = 0;
+    /**
+     * @generated from field: int64 expires_at_ms = 10;
+     */
+    expiresAtMs = protoInt64.zero;
+    /**
+     * @generated from field: repeated string evidence_flags = 11;
+     */
+    evidenceFlags = [];
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -676,6 +710,14 @@ export class PredictedContext extends Message {
         { no: 1, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
         { no: 2, name: "text", kind: "scalar", T: 9 /* ScalarType.STRING */ },
         { no: 3, name: "reason", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 4, name: "collection", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 5, name: "score", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+        { no: 6, name: "source_kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 7, name: "source_generation", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+        { no: 8, name: "record_version", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+        { no: 9, name: "horizon", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 10, name: "expires_at_ms", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+        { no: 11, name: "evidence_flags", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
     ]);
     static fromBinary(bytes, options) {
         return new PredictedContext().fromBinary(bytes, options);
@@ -3230,6 +3272,12 @@ export class BeforeTurnKernelRequest extends Message {
      * @generated from field: string query_hint = 8;
      */
     queryHint = "";
+    /**
+     * Only identity and version fields are needed. Text and score are ignored.
+     *
+     * @generated from field: repeated libravdb.ipc.v1.PredictedContext pending_predictions = 9;
+     */
+    pendingPredictions = [];
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -3245,6 +3293,7 @@ export class BeforeTurnKernelRequest extends Message {
         { no: 6, name: "is_heartbeat", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
         { no: 7, name: "cursor", kind: "message", T: SessionSyncCursor },
         { no: 8, name: "query_hint", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 9, name: "pending_predictions", kind: "message", T: PredictedContext, repeated: true },
     ]);
     static fromBinary(bytes, options) {
         return new BeforeTurnKernelRequest().fromBinary(bytes, options);
@@ -3281,6 +3330,12 @@ export class BeforeTurnKernelResponse extends Message {
      * @generated from field: bool cross_session_recall_triggered = 4;
      */
     crossSessionRecallTriggered = false;
+    /**
+     * Zero-based positions in this request's pending_predictions.
+     *
+     * @generated from field: repeated uint32 validated_prediction_indices = 5;
+     */
+    validatedPredictionIndices = [];
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -3292,6 +3347,7 @@ export class BeforeTurnKernelResponse extends Message {
         { no: 2, name: "predictions", kind: "message", T: PredictedContext, repeated: true },
         { no: 3, name: "cursor", kind: "message", T: SessionSyncCursor },
         { no: 4, name: "cross_session_recall_triggered", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+        { no: 5, name: "validated_prediction_indices", kind: "scalar", T: 13 /* ScalarType.UINT32 */, repeated: true },
     ]);
     static fromBinary(bytes, options) {
         return new BeforeTurnKernelResponse().fromBinary(bytes, options);
