@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
+	LibravDB_QueryMemory_FullMethodName             = "/libravdb.ipc.v1.LibravDB/QueryMemory"
 	LibravDB_Health_FullMethodName                  = "/libravdb.ipc.v1.LibravDB/Health"
 	LibravDB_Status_FullMethodName                  = "/libravdb.ipc.v1.LibravDB/Status"
 	LibravDB_DaemonStatus_FullMethodName            = "/libravdb.ipc.v1.LibravDB/DaemonStatus"
@@ -65,6 +66,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type LibravDBClient interface {
+	QueryMemory(ctx context.Context, in *QueryMemoryRequest, opts ...grpc.CallOption) (*QueryMemoryResponse, error)
 	// Session lifecycle
 	Health(ctx context.Context, in *HealthRequest, opts ...grpc.CallOption) (*HealthResponse, error)
 	Status(ctx context.Context, in *MemoryStatusRequest, opts ...grpc.CallOption) (*MemoryStatusResponse, error)
@@ -128,6 +130,15 @@ type libravDBClient struct {
 
 func NewLibravDBClient(cc grpc.ClientConnInterface) LibravDBClient {
 	return &libravDBClient{cc}
+}
+
+func (c *libravDBClient) QueryMemory(ctx context.Context, in *QueryMemoryRequest, opts ...grpc.CallOption) (*QueryMemoryResponse, error) {
+	out := new(QueryMemoryResponse)
+	err := c.cc.Invoke(ctx, LibravDB_QueryMemory_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *libravDBClient) Health(ctx context.Context, in *HealthRequest, opts ...grpc.CallOption) (*HealthResponse, error) {
@@ -494,6 +505,7 @@ func (c *libravDBClient) CognitiveMetrics(ctx context.Context, in *CognitiveMetr
 // All implementations must embed UnimplementedLibravDBServer
 // for forward compatibility
 type LibravDBServer interface {
+	QueryMemory(context.Context, *QueryMemoryRequest) (*QueryMemoryResponse, error)
 	// Session lifecycle
 	Health(context.Context, *HealthRequest) (*HealthResponse, error)
 	Status(context.Context, *MemoryStatusRequest) (*MemoryStatusResponse, error)
@@ -556,6 +568,9 @@ type LibravDBServer interface {
 type UnimplementedLibravDBServer struct {
 }
 
+func (UnimplementedLibravDBServer) QueryMemory(context.Context, *QueryMemoryRequest) (*QueryMemoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method QueryMemory not implemented")
+}
 func (UnimplementedLibravDBServer) Health(context.Context, *HealthRequest) (*HealthResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Health not implemented")
 }
@@ -687,6 +702,24 @@ type UnsafeLibravDBServer interface {
 
 func RegisterLibravDBServer(s grpc.ServiceRegistrar, srv LibravDBServer) {
 	s.RegisterService(&LibravDB_ServiceDesc, srv)
+}
+
+func _LibravDB_QueryMemory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryMemoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibravDBServer).QueryMemory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibravDB_QueryMemory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibravDBServer).QueryMemory(ctx, req.(*QueryMemoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _LibravDB_Health_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1416,6 +1449,10 @@ var LibravDB_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "libravdb.ipc.v1.LibravDB",
 	HandlerType: (*LibravDBServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "QueryMemory",
+			Handler:    _LibravDB_QueryMemory_Handler,
+		},
 		{
 			MethodName: "Health",
 			Handler:    _LibravDB_Health_Handler,

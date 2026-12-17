@@ -826,6 +826,7 @@ message MarkMemorySupersededResponse {
 // =============================================================================
 
 service LibravDB {
+  rpc QueryMemory(QueryMemoryRequest) returns (QueryMemoryResponse);
   // Session lifecycle
   rpc Health(HealthRequest) returns (HealthResponse);
   rpc Status(MemoryStatusRequest) returns (MemoryStatusResponse);
@@ -961,4 +962,122 @@ message ExportDatabaseRecord {
 
 message ExportDatabaseResponse {
   repeated ExportDatabaseRecord records = 1;
+}
+
+message QueryMemoryRequest {
+  string query = 1;
+  repeated string collections = 2;
+  string operation = 3;
+  map<string, string> operands = 4;
+  string unit = 5;
+  string zone = 6;
+  MemoryHistory history = 7;
+  string domain = 8;
+  string predicate = 9;
+  string kind = 10;
+  repeated string signals = 11;
+  uint32 max_evidence = 12;
+  uint32 max_rounds = 13;
+  string reference_time = 14;
+  repeated MemoryConstraint constraints = 15;
+}
+
+message MemoryConstraint {
+  string op = 1;
+  string left = 2;
+  string right = 3;
+}
+
+message MemoryCut {
+  oneof knowledge {
+    uint64 known_lsn = 1;
+    string known_at = 2;
+  }
+  string valid_at = 3;
+}
+
+message MemoryHistory {
+  repeated string keys = 1;
+  MemoryCut left = 2;
+  MemoryCut right = 3;
+  string from = 4;
+  string until = 5;
+}
+
+message MemoryChange {
+  string key = 1;
+  string change = 2;
+  repeated MemoryWitness versions = 3;
+}
+
+message MemoryChanges {
+  repeated MemoryChange entries = 1;
+  repeated uint64 cuts = 2;
+}
+
+message MemoryReasons {
+  repeated string reasons = 1;
+  repeated MemoryLink edges = 2;
+}
+
+message MemoryLink {
+  uint32 cause_index = 1;
+  uint32 effect_index = 2;
+  string kind = 3;
+}
+
+message MemoryRange {
+  sint64 minimum = 1;
+  sint64 maximum = 2;
+}
+
+message MemoryWitness {
+  string operand = 1;
+  string collection = 2;
+  string record_id = 3;
+  uint64 version = 4;
+  string quote = 5;
+  uint32 start_byte = 6;
+  uint32 end_byte = 7;
+  string event_time = 8;
+  string precision = 9;
+  uint64 snapshot = 10;
+  string role = 11;
+  string kind = 12;
+  string decision = 13;
+  string identity = 14;
+  string valid_from = 15;
+  string valid_until = 16;
+}
+
+message QueryMemoryResponse {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_RESOLVED = 1;
+    STATUS_PARTIAL = 2;
+    STATUS_INSUFFICIENT_EVIDENCE = 3;
+    STATUS_AMBIGUOUS = 4;
+    STATUS_CONTRADICTORY = 5;
+  }
+  uint32 schema_version = 1;
+  string operation = 2;
+  Status status = 3;
+  repeated MemoryWitness evidence = 4;
+  repeated string missing = 5;
+  string unit = 6;
+  string stop = 7;
+  oneof result {
+    sint64 duration = 8;
+    string time = 9;
+    string order = 10;
+    MemoryReasons explanation = 11;
+    MemoryChanges history = 12;
+    uint64 count = 13;
+    MemoryRange bounds = 14;
+  }
+  string coverage = 15;
+  uint32 rounds = 16;
+  bool truncated = 17;
+  optional uint64 lower_bound = 18;
+  string clarification = 19;
 }

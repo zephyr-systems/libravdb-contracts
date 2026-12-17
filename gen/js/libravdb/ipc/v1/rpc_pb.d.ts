@@ -3204,4 +3204,502 @@ export declare class ExportDatabaseResponse extends Message<ExportDatabaseRespon
     static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportDatabaseResponse;
     static equals(a: ExportDatabaseResponse | PlainMessage<ExportDatabaseResponse> | undefined, b: ExportDatabaseResponse | PlainMessage<ExportDatabaseResponse> | undefined): boolean;
 }
+/**
+ * @generated from message libravdb.ipc.v1.QueryMemoryRequest
+ */
+export declare class QueryMemoryRequest extends Message<QueryMemoryRequest> {
+    /**
+     * @generated from field: string query = 1;
+     */
+    query: string;
+    /**
+     * @generated from field: repeated string collections = 2;
+     */
+    collections: string[];
+    /**
+     * @generated from field: string operation = 3;
+     */
+    operation: string;
+    /**
+     * @generated from field: map<string, string> operands = 4;
+     */
+    operands: {
+        [key: string]: string;
+    };
+    /**
+     * @generated from field: string unit = 5;
+     */
+    unit: string;
+    /**
+     * @generated from field: string zone = 6;
+     */
+    zone: string;
+    /**
+     * @generated from field: libravdb.ipc.v1.MemoryHistory history = 7;
+     */
+    history?: MemoryHistory;
+    /**
+     * @generated from field: string domain = 8;
+     */
+    domain: string;
+    /**
+     * @generated from field: string predicate = 9;
+     */
+    predicate: string;
+    /**
+     * @generated from field: string kind = 10;
+     */
+    kind: string;
+    /**
+     * @generated from field: repeated string signals = 11;
+     */
+    signals: string[];
+    /**
+     * @generated from field: uint32 max_evidence = 12;
+     */
+    maxEvidence: number;
+    /**
+     * @generated from field: uint32 max_rounds = 13;
+     */
+    maxRounds: number;
+    /**
+     * @generated from field: string reference_time = 14;
+     */
+    referenceTime: string;
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryConstraint constraints = 15;
+     */
+    constraints: MemoryConstraint[];
+    constructor(data?: PartialMessage<QueryMemoryRequest>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.QueryMemoryRequest";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): QueryMemoryRequest;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): QueryMemoryRequest;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): QueryMemoryRequest;
+    static equals(a: QueryMemoryRequest | PlainMessage<QueryMemoryRequest> | undefined, b: QueryMemoryRequest | PlainMessage<QueryMemoryRequest> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryConstraint
+ */
+export declare class MemoryConstraint extends Message<MemoryConstraint> {
+    /**
+     * @generated from field: string op = 1;
+     */
+    op: string;
+    /**
+     * @generated from field: string left = 2;
+     */
+    left: string;
+    /**
+     * @generated from field: string right = 3;
+     */
+    right: string;
+    constructor(data?: PartialMessage<MemoryConstraint>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryConstraint";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryConstraint;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryConstraint;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryConstraint;
+    static equals(a: MemoryConstraint | PlainMessage<MemoryConstraint> | undefined, b: MemoryConstraint | PlainMessage<MemoryConstraint> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryCut
+ */
+export declare class MemoryCut extends Message<MemoryCut> {
+    /**
+     * @generated from oneof libravdb.ipc.v1.MemoryCut.knowledge
+     */
+    knowledge: {
+        /**
+         * @generated from field: uint64 known_lsn = 1;
+         */
+        value: bigint;
+        case: "knownLsn";
+    } | {
+        /**
+         * @generated from field: string known_at = 2;
+         */
+        value: string;
+        case: "knownAt";
+    } | {
+        case: undefined;
+        value?: undefined;
+    };
+    /**
+     * @generated from field: string valid_at = 3;
+     */
+    validAt: string;
+    constructor(data?: PartialMessage<MemoryCut>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryCut";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryCut;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryCut;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryCut;
+    static equals(a: MemoryCut | PlainMessage<MemoryCut> | undefined, b: MemoryCut | PlainMessage<MemoryCut> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryHistory
+ */
+export declare class MemoryHistory extends Message<MemoryHistory> {
+    /**
+     * @generated from field: repeated string keys = 1;
+     */
+    keys: string[];
+    /**
+     * @generated from field: libravdb.ipc.v1.MemoryCut left = 2;
+     */
+    left?: MemoryCut;
+    /**
+     * @generated from field: libravdb.ipc.v1.MemoryCut right = 3;
+     */
+    right?: MemoryCut;
+    /**
+     * @generated from field: string from = 4;
+     */
+    from: string;
+    /**
+     * @generated from field: string until = 5;
+     */
+    until: string;
+    constructor(data?: PartialMessage<MemoryHistory>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryHistory";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryHistory;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryHistory;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryHistory;
+    static equals(a: MemoryHistory | PlainMessage<MemoryHistory> | undefined, b: MemoryHistory | PlainMessage<MemoryHistory> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryChange
+ */
+export declare class MemoryChange extends Message<MemoryChange> {
+    /**
+     * @generated from field: string key = 1;
+     */
+    key: string;
+    /**
+     * @generated from field: string change = 2;
+     */
+    change: string;
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryWitness versions = 3;
+     */
+    versions: MemoryWitness[];
+    constructor(data?: PartialMessage<MemoryChange>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryChange";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryChange;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryChange;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryChange;
+    static equals(a: MemoryChange | PlainMessage<MemoryChange> | undefined, b: MemoryChange | PlainMessage<MemoryChange> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryChanges
+ */
+export declare class MemoryChanges extends Message<MemoryChanges> {
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryChange entries = 1;
+     */
+    entries: MemoryChange[];
+    /**
+     * @generated from field: repeated uint64 cuts = 2;
+     */
+    cuts: bigint[];
+    constructor(data?: PartialMessage<MemoryChanges>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryChanges";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryChanges;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryChanges;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryChanges;
+    static equals(a: MemoryChanges | PlainMessage<MemoryChanges> | undefined, b: MemoryChanges | PlainMessage<MemoryChanges> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryReasons
+ */
+export declare class MemoryReasons extends Message<MemoryReasons> {
+    /**
+     * @generated from field: repeated string reasons = 1;
+     */
+    reasons: string[];
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryLink edges = 2;
+     */
+    edges: MemoryLink[];
+    constructor(data?: PartialMessage<MemoryReasons>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryReasons";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryReasons;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryReasons;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryReasons;
+    static equals(a: MemoryReasons | PlainMessage<MemoryReasons> | undefined, b: MemoryReasons | PlainMessage<MemoryReasons> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryLink
+ */
+export declare class MemoryLink extends Message<MemoryLink> {
+    /**
+     * @generated from field: uint32 cause_index = 1;
+     */
+    causeIndex: number;
+    /**
+     * @generated from field: uint32 effect_index = 2;
+     */
+    effectIndex: number;
+    /**
+     * @generated from field: string kind = 3;
+     */
+    kind: string;
+    constructor(data?: PartialMessage<MemoryLink>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryLink";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryLink;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryLink;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryLink;
+    static equals(a: MemoryLink | PlainMessage<MemoryLink> | undefined, b: MemoryLink | PlainMessage<MemoryLink> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryRange
+ */
+export declare class MemoryRange extends Message<MemoryRange> {
+    /**
+     * @generated from field: sint64 minimum = 1;
+     */
+    minimum: bigint;
+    /**
+     * @generated from field: sint64 maximum = 2;
+     */
+    maximum: bigint;
+    constructor(data?: PartialMessage<MemoryRange>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryRange";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryRange;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryRange;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryRange;
+    static equals(a: MemoryRange | PlainMessage<MemoryRange> | undefined, b: MemoryRange | PlainMessage<MemoryRange> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryWitness
+ */
+export declare class MemoryWitness extends Message<MemoryWitness> {
+    /**
+     * @generated from field: string operand = 1;
+     */
+    operand: string;
+    /**
+     * @generated from field: string collection = 2;
+     */
+    collection: string;
+    /**
+     * @generated from field: string record_id = 3;
+     */
+    recordId: string;
+    /**
+     * @generated from field: uint64 version = 4;
+     */
+    version: bigint;
+    /**
+     * @generated from field: string quote = 5;
+     */
+    quote: string;
+    /**
+     * @generated from field: uint32 start_byte = 6;
+     */
+    startByte: number;
+    /**
+     * @generated from field: uint32 end_byte = 7;
+     */
+    endByte: number;
+    /**
+     * @generated from field: string event_time = 8;
+     */
+    eventTime: string;
+    /**
+     * @generated from field: string precision = 9;
+     */
+    precision: string;
+    /**
+     * @generated from field: uint64 snapshot = 10;
+     */
+    snapshot: bigint;
+    /**
+     * @generated from field: string role = 11;
+     */
+    role: string;
+    /**
+     * @generated from field: string kind = 12;
+     */
+    kind: string;
+    /**
+     * @generated from field: string decision = 13;
+     */
+    decision: string;
+    /**
+     * @generated from field: string identity = 14;
+     */
+    identity: string;
+    /**
+     * @generated from field: string valid_from = 15;
+     */
+    validFrom: string;
+    /**
+     * @generated from field: string valid_until = 16;
+     */
+    validUntil: string;
+    constructor(data?: PartialMessage<MemoryWitness>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.MemoryWitness";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MemoryWitness;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MemoryWitness;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MemoryWitness;
+    static equals(a: MemoryWitness | PlainMessage<MemoryWitness> | undefined, b: MemoryWitness | PlainMessage<MemoryWitness> | undefined): boolean;
+}
+/**
+ * @generated from message libravdb.ipc.v1.QueryMemoryResponse
+ */
+export declare class QueryMemoryResponse extends Message<QueryMemoryResponse> {
+    /**
+     * @generated from field: uint32 schema_version = 1;
+     */
+    schemaVersion: number;
+    /**
+     * @generated from field: string operation = 2;
+     */
+    operation: string;
+    /**
+     * @generated from field: libravdb.ipc.v1.QueryMemoryResponse.Status status = 3;
+     */
+    status: QueryMemoryResponse_Status;
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryWitness evidence = 4;
+     */
+    evidence: MemoryWitness[];
+    /**
+     * @generated from field: repeated string missing = 5;
+     */
+    missing: string[];
+    /**
+     * @generated from field: string unit = 6;
+     */
+    unit: string;
+    /**
+     * @generated from field: string stop = 7;
+     */
+    stop: string;
+    /**
+     * @generated from oneof libravdb.ipc.v1.QueryMemoryResponse.result
+     */
+    result: {
+        /**
+         * @generated from field: sint64 duration = 8;
+         */
+        value: bigint;
+        case: "duration";
+    } | {
+        /**
+         * @generated from field: string time = 9;
+         */
+        value: string;
+        case: "time";
+    } | {
+        /**
+         * @generated from field: string order = 10;
+         */
+        value: string;
+        case: "order";
+    } | {
+        /**
+         * @generated from field: libravdb.ipc.v1.MemoryReasons explanation = 11;
+         */
+        value: MemoryReasons;
+        case: "explanation";
+    } | {
+        /**
+         * @generated from field: libravdb.ipc.v1.MemoryChanges history = 12;
+         */
+        value: MemoryChanges;
+        case: "history";
+    } | {
+        /**
+         * @generated from field: uint64 count = 13;
+         */
+        value: bigint;
+        case: "count";
+    } | {
+        /**
+         * @generated from field: libravdb.ipc.v1.MemoryRange bounds = 14;
+         */
+        value: MemoryRange;
+        case: "bounds";
+    } | {
+        case: undefined;
+        value?: undefined;
+    };
+    /**
+     * @generated from field: string coverage = 15;
+     */
+    coverage: string;
+    /**
+     * @generated from field: uint32 rounds = 16;
+     */
+    rounds: number;
+    /**
+     * @generated from field: bool truncated = 17;
+     */
+    truncated: boolean;
+    /**
+     * @generated from field: optional uint64 lower_bound = 18;
+     */
+    lowerBound?: bigint;
+    /**
+     * @generated from field: string clarification = 19;
+     */
+    clarification: string;
+    constructor(data?: PartialMessage<QueryMemoryResponse>);
+    static readonly runtime: typeof proto3;
+    static readonly typeName = "libravdb.ipc.v1.QueryMemoryResponse";
+    static readonly fields: FieldList;
+    static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): QueryMemoryResponse;
+    static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): QueryMemoryResponse;
+    static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): QueryMemoryResponse;
+    static equals(a: QueryMemoryResponse | PlainMessage<QueryMemoryResponse> | undefined, b: QueryMemoryResponse | PlainMessage<QueryMemoryResponse> | undefined): boolean;
+}
+/**
+ * @generated from enum libravdb.ipc.v1.QueryMemoryResponse.Status
+ */
+export declare enum QueryMemoryResponse_Status {
+    /**
+     * @generated from enum value: STATUS_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: STATUS_RESOLVED = 1;
+     */
+    RESOLVED = 1,
+    /**
+     * @generated from enum value: STATUS_PARTIAL = 2;
+     */
+    PARTIAL = 2,
+    /**
+     * @generated from enum value: STATUS_INSUFFICIENT_EVIDENCE = 3;
+     */
+    INSUFFICIENT_EVIDENCE = 3,
+    /**
+     * @generated from enum value: STATUS_AMBIGUOUS = 4;
+     */
+    AMBIGUOUS = 4,
+    /**
+     * @generated from enum value: STATUS_CONTRADICTORY = 5;
+     */
+    CONTRADICTORY = 5
+}
 //# sourceMappingURL=rpc_pb.d.ts.map

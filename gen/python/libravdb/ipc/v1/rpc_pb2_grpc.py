@@ -19,6 +19,11 @@ class LibravDBStub(object):
         Args:
             channel: A grpc.Channel.
         """
+        self.QueryMemory = channel.unary_unary(
+                '/libravdb.ipc.v1.LibravDB/QueryMemory',
+                request_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.QueryMemoryRequest.SerializeToString,
+                response_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.QueryMemoryResponse.FromString,
+                _registered_method=True)
         self.Health = channel.unary_unary(
                 '/libravdb.ipc.v1.LibravDB/Health',
                 request_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.HealthRequest.SerializeToString,
@@ -228,6 +233,12 @@ class LibravDBServicer(object):
     =============================================================================
 
     """
+
+    def QueryMemory(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
 
     def Health(self, request, context):
         """Session lifecycle
@@ -487,6 +498,11 @@ class LibravDBServicer(object):
 
 def add_LibravDBServicer_to_server(servicer, server):
     rpc_method_handlers = {
+            'QueryMemory': grpc.unary_unary_rpc_method_handler(
+                    servicer.QueryMemory,
+                    request_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.QueryMemoryRequest.FromString,
+                    response_serializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.QueryMemoryResponse.SerializeToString,
+            ),
             'Health': grpc.unary_unary_rpc_method_handler(
                     servicer.Health,
                     request_deserializer=libravdb_dot_ipc_dot_v1_dot_rpc__pb2.HealthRequest.FromString,
@@ -702,6 +718,33 @@ class LibravDB(object):
     =============================================================================
 
     """
+
+    @staticmethod
+    def QueryMemory(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/libravdb.ipc.v1.LibravDB/QueryMemory',
+            libravdb_dot_ipc_dot_v1_dot_rpc__pb2.QueryMemoryRequest.SerializeToString,
+            libravdb_dot_ipc_dot_v1_dot_rpc__pb2.QueryMemoryResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
 
     @staticmethod
     def Health(request,
