@@ -6722,6 +6722,7 @@ type ReindexAuthoredDocumentResponse struct {
 
 	SourceDoc string `protobuf:"bytes,1,opt,name=source_doc,json=sourceDoc,proto3" json:"source_doc,omitempty"`
 	// Types that are assignable to Result:
+	//
 	//	*ReindexAuthoredDocumentResponse_DryRun
 	//	*ReindexAuthoredDocumentResponse_Live
 	Result isReindexAuthoredDocumentResponse_Result `protobuf_oneof:"result"`
@@ -7799,6 +7800,7 @@ type MemoryCut struct {
 	unknownFields protoimpl.UnknownFields
 
 	// Types that are assignable to Knowledge:
+	//
 	//	*MemoryCut_KnownLsn
 	//	*MemoryCut_KnownAt
 	Knowledge isMemoryCut_Knowledge `protobuf_oneof:"knowledge"`
@@ -8431,6 +8433,7 @@ type QueryMemoryResponse struct {
 	Unit          string                     `protobuf:"bytes,6,opt,name=unit,proto3" json:"unit,omitempty"`
 	Stop          string                     `protobuf:"bytes,7,opt,name=stop,proto3" json:"stop,omitempty"`
 	// Types that are assignable to Result:
+	//
 	//	*QueryMemoryResponse_Duration
 	//	*QueryMemoryResponse_Time
 	//	*QueryMemoryResponse_Order

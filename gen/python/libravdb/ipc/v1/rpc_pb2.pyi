@@ -1271,3 +1271,213 @@ class ExportDatabaseResponse(_message.Message):
     RECORDS_FIELD_NUMBER: _ClassVar[int]
     records: _containers.RepeatedCompositeFieldContainer[ExportDatabaseRecord]
     def __init__(self, records: _Optional[_Iterable[_Union[ExportDatabaseRecord, _Mapping]]] = ...) -> None: ...
+
+class QueryMemoryRequest(_message.Message):
+    __slots__ = ("query", "collections", "operation", "operands", "unit", "zone", "history", "domain", "predicate", "kind", "signals", "max_evidence", "max_rounds", "reference_time", "constraints")
+    class OperandsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    COLLECTIONS_FIELD_NUMBER: _ClassVar[int]
+    OPERATION_FIELD_NUMBER: _ClassVar[int]
+    OPERANDS_FIELD_NUMBER: _ClassVar[int]
+    UNIT_FIELD_NUMBER: _ClassVar[int]
+    ZONE_FIELD_NUMBER: _ClassVar[int]
+    HISTORY_FIELD_NUMBER: _ClassVar[int]
+    DOMAIN_FIELD_NUMBER: _ClassVar[int]
+    PREDICATE_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    SIGNALS_FIELD_NUMBER: _ClassVar[int]
+    MAX_EVIDENCE_FIELD_NUMBER: _ClassVar[int]
+    MAX_ROUNDS_FIELD_NUMBER: _ClassVar[int]
+    REFERENCE_TIME_FIELD_NUMBER: _ClassVar[int]
+    CONSTRAINTS_FIELD_NUMBER: _ClassVar[int]
+    query: str
+    collections: _containers.RepeatedScalarFieldContainer[str]
+    operation: str
+    operands: _containers.ScalarMap[str, str]
+    unit: str
+    zone: str
+    history: MemoryHistory
+    domain: str
+    predicate: str
+    kind: str
+    signals: _containers.RepeatedScalarFieldContainer[str]
+    max_evidence: int
+    max_rounds: int
+    reference_time: str
+    constraints: _containers.RepeatedCompositeFieldContainer[MemoryConstraint]
+    def __init__(self, query: _Optional[str] = ..., collections: _Optional[_Iterable[str]] = ..., operation: _Optional[str] = ..., operands: _Optional[_Mapping[str, str]] = ..., unit: _Optional[str] = ..., zone: _Optional[str] = ..., history: _Optional[_Union[MemoryHistory, _Mapping]] = ..., domain: _Optional[str] = ..., predicate: _Optional[str] = ..., kind: _Optional[str] = ..., signals: _Optional[_Iterable[str]] = ..., max_evidence: _Optional[int] = ..., max_rounds: _Optional[int] = ..., reference_time: _Optional[str] = ..., constraints: _Optional[_Iterable[_Union[MemoryConstraint, _Mapping]]] = ...) -> None: ...
+
+class MemoryConstraint(_message.Message):
+    __slots__ = ("op", "left", "right")
+    OP_FIELD_NUMBER: _ClassVar[int]
+    LEFT_FIELD_NUMBER: _ClassVar[int]
+    RIGHT_FIELD_NUMBER: _ClassVar[int]
+    op: str
+    left: str
+    right: str
+    def __init__(self, op: _Optional[str] = ..., left: _Optional[str] = ..., right: _Optional[str] = ...) -> None: ...
+
+class MemoryCut(_message.Message):
+    __slots__ = ("known_lsn", "known_at", "valid_at")
+    KNOWN_LSN_FIELD_NUMBER: _ClassVar[int]
+    KNOWN_AT_FIELD_NUMBER: _ClassVar[int]
+    VALID_AT_FIELD_NUMBER: _ClassVar[int]
+    known_lsn: int
+    known_at: str
+    valid_at: str
+    def __init__(self, known_lsn: _Optional[int] = ..., known_at: _Optional[str] = ..., valid_at: _Optional[str] = ...) -> None: ...
+
+class MemoryHistory(_message.Message):
+    __slots__ = ("keys", "left", "right", "until")
+    KEYS_FIELD_NUMBER: _ClassVar[int]
+    LEFT_FIELD_NUMBER: _ClassVar[int]
+    RIGHT_FIELD_NUMBER: _ClassVar[int]
+    FROM_FIELD_NUMBER: _ClassVar[int]
+    UNTIL_FIELD_NUMBER: _ClassVar[int]
+    keys: _containers.RepeatedScalarFieldContainer[str]
+    left: MemoryCut
+    right: MemoryCut
+    until: str
+    def __init__(self, keys: _Optional[_Iterable[str]] = ..., left: _Optional[_Union[MemoryCut, _Mapping]] = ..., right: _Optional[_Union[MemoryCut, _Mapping]] = ..., until: _Optional[str] = ..., **kwargs) -> None: ...
+
+class MemoryChange(_message.Message):
+    __slots__ = ("key", "change", "versions")
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    CHANGE_FIELD_NUMBER: _ClassVar[int]
+    VERSIONS_FIELD_NUMBER: _ClassVar[int]
+    key: str
+    change: str
+    versions: _containers.RepeatedCompositeFieldContainer[MemoryWitness]
+    def __init__(self, key: _Optional[str] = ..., change: _Optional[str] = ..., versions: _Optional[_Iterable[_Union[MemoryWitness, _Mapping]]] = ...) -> None: ...
+
+class MemoryChanges(_message.Message):
+    __slots__ = ("entries", "cuts")
+    ENTRIES_FIELD_NUMBER: _ClassVar[int]
+    CUTS_FIELD_NUMBER: _ClassVar[int]
+    entries: _containers.RepeatedCompositeFieldContainer[MemoryChange]
+    cuts: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, entries: _Optional[_Iterable[_Union[MemoryChange, _Mapping]]] = ..., cuts: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class MemoryReasons(_message.Message):
+    __slots__ = ("reasons", "edges")
+    REASONS_FIELD_NUMBER: _ClassVar[int]
+    EDGES_FIELD_NUMBER: _ClassVar[int]
+    reasons: _containers.RepeatedScalarFieldContainer[str]
+    edges: _containers.RepeatedCompositeFieldContainer[MemoryLink]
+    def __init__(self, reasons: _Optional[_Iterable[str]] = ..., edges: _Optional[_Iterable[_Union[MemoryLink, _Mapping]]] = ...) -> None: ...
+
+class MemoryLink(_message.Message):
+    __slots__ = ("cause_index", "effect_index", "kind")
+    CAUSE_INDEX_FIELD_NUMBER: _ClassVar[int]
+    EFFECT_INDEX_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    cause_index: int
+    effect_index: int
+    kind: str
+    def __init__(self, cause_index: _Optional[int] = ..., effect_index: _Optional[int] = ..., kind: _Optional[str] = ...) -> None: ...
+
+class MemoryRange(_message.Message):
+    __slots__ = ("minimum", "maximum")
+    MINIMUM_FIELD_NUMBER: _ClassVar[int]
+    MAXIMUM_FIELD_NUMBER: _ClassVar[int]
+    minimum: int
+    maximum: int
+    def __init__(self, minimum: _Optional[int] = ..., maximum: _Optional[int] = ...) -> None: ...
+
+class MemoryWitness(_message.Message):
+    __slots__ = ("operand", "collection", "record_id", "version", "quote", "start_byte", "end_byte", "event_time", "precision", "snapshot", "role", "kind", "decision", "identity", "valid_from", "valid_until")
+    OPERAND_FIELD_NUMBER: _ClassVar[int]
+    COLLECTION_FIELD_NUMBER: _ClassVar[int]
+    RECORD_ID_FIELD_NUMBER: _ClassVar[int]
+    VERSION_FIELD_NUMBER: _ClassVar[int]
+    QUOTE_FIELD_NUMBER: _ClassVar[int]
+    START_BYTE_FIELD_NUMBER: _ClassVar[int]
+    END_BYTE_FIELD_NUMBER: _ClassVar[int]
+    EVENT_TIME_FIELD_NUMBER: _ClassVar[int]
+    PRECISION_FIELD_NUMBER: _ClassVar[int]
+    SNAPSHOT_FIELD_NUMBER: _ClassVar[int]
+    ROLE_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    DECISION_FIELD_NUMBER: _ClassVar[int]
+    IDENTITY_FIELD_NUMBER: _ClassVar[int]
+    VALID_FROM_FIELD_NUMBER: _ClassVar[int]
+    VALID_UNTIL_FIELD_NUMBER: _ClassVar[int]
+    operand: str
+    collection: str
+    record_id: str
+    version: int
+    quote: str
+    start_byte: int
+    end_byte: int
+    event_time: str
+    precision: str
+    snapshot: int
+    role: str
+    kind: str
+    decision: str
+    identity: str
+    valid_from: str
+    valid_until: str
+    def __init__(self, operand: _Optional[str] = ..., collection: _Optional[str] = ..., record_id: _Optional[str] = ..., version: _Optional[int] = ..., quote: _Optional[str] = ..., start_byte: _Optional[int] = ..., end_byte: _Optional[int] = ..., event_time: _Optional[str] = ..., precision: _Optional[str] = ..., snapshot: _Optional[int] = ..., role: _Optional[str] = ..., kind: _Optional[str] = ..., decision: _Optional[str] = ..., identity: _Optional[str] = ..., valid_from: _Optional[str] = ..., valid_until: _Optional[str] = ...) -> None: ...
+
+class QueryMemoryResponse(_message.Message):
+    __slots__ = ("schema_version", "operation", "status", "evidence", "missing", "unit", "stop", "duration", "time", "order", "explanation", "history", "count", "bounds", "coverage", "rounds", "truncated", "lower_bound", "clarification")
+    class Status(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        STATUS_UNSPECIFIED: _ClassVar[QueryMemoryResponse.Status]
+        STATUS_RESOLVED: _ClassVar[QueryMemoryResponse.Status]
+        STATUS_PARTIAL: _ClassVar[QueryMemoryResponse.Status]
+        STATUS_INSUFFICIENT_EVIDENCE: _ClassVar[QueryMemoryResponse.Status]
+        STATUS_AMBIGUOUS: _ClassVar[QueryMemoryResponse.Status]
+        STATUS_CONTRADICTORY: _ClassVar[QueryMemoryResponse.Status]
+    STATUS_UNSPECIFIED: QueryMemoryResponse.Status
+    STATUS_RESOLVED: QueryMemoryResponse.Status
+    STATUS_PARTIAL: QueryMemoryResponse.Status
+    STATUS_INSUFFICIENT_EVIDENCE: QueryMemoryResponse.Status
+    STATUS_AMBIGUOUS: QueryMemoryResponse.Status
+    STATUS_CONTRADICTORY: QueryMemoryResponse.Status
+    SCHEMA_VERSION_FIELD_NUMBER: _ClassVar[int]
+    OPERATION_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    EVIDENCE_FIELD_NUMBER: _ClassVar[int]
+    MISSING_FIELD_NUMBER: _ClassVar[int]
+    UNIT_FIELD_NUMBER: _ClassVar[int]
+    STOP_FIELD_NUMBER: _ClassVar[int]
+    DURATION_FIELD_NUMBER: _ClassVar[int]
+    TIME_FIELD_NUMBER: _ClassVar[int]
+    ORDER_FIELD_NUMBER: _ClassVar[int]
+    EXPLANATION_FIELD_NUMBER: _ClassVar[int]
+    HISTORY_FIELD_NUMBER: _ClassVar[int]
+    COUNT_FIELD_NUMBER: _ClassVar[int]
+    BOUNDS_FIELD_NUMBER: _ClassVar[int]
+    COVERAGE_FIELD_NUMBER: _ClassVar[int]
+    ROUNDS_FIELD_NUMBER: _ClassVar[int]
+    TRUNCATED_FIELD_NUMBER: _ClassVar[int]
+    LOWER_BOUND_FIELD_NUMBER: _ClassVar[int]
+    CLARIFICATION_FIELD_NUMBER: _ClassVar[int]
+    schema_version: int
+    operation: str
+    status: QueryMemoryResponse.Status
+    evidence: _containers.RepeatedCompositeFieldContainer[MemoryWitness]
+    missing: _containers.RepeatedScalarFieldContainer[str]
+    unit: str
+    stop: str
+    duration: int
+    time: str
+    order: str
+    explanation: MemoryReasons
+    history: MemoryChanges
+    count: int
+    bounds: MemoryRange
+    coverage: str
+    rounds: int
+    truncated: bool
+    lower_bound: int
+    clarification: str
+    def __init__(self, schema_version: _Optional[int] = ..., operation: _Optional[str] = ..., status: _Optional[_Union[QueryMemoryResponse.Status, str]] = ..., evidence: _Optional[_Iterable[_Union[MemoryWitness, _Mapping]]] = ..., missing: _Optional[_Iterable[str]] = ..., unit: _Optional[str] = ..., stop: _Optional[str] = ..., duration: _Optional[int] = ..., time: _Optional[str] = ..., order: _Optional[str] = ..., explanation: _Optional[_Union[MemoryReasons, _Mapping]] = ..., history: _Optional[_Union[MemoryChanges, _Mapping]] = ..., count: _Optional[int] = ..., bounds: _Optional[_Union[MemoryRange, _Mapping]] = ..., coverage: _Optional[str] = ..., rounds: _Optional[int] = ..., truncated: bool = ..., lower_bound: _Optional[int] = ..., clarification: _Optional[str] = ...) -> None: ...
