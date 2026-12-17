@@ -158,16 +158,18 @@ class SessionSyncCursor(_message.Message):
     def __init__(self, last_processed_index: _Optional[int] = ..., session_version: _Optional[int] = ..., manifest_tail_hash: _Optional[str] = ...) -> None: ...
 
 class AssembleContextInternalResponse(_message.Message):
-    __slots__ = ("messages", "estimated_tokens", "system_prompt_addition", "debug")
+    __slots__ = ("messages", "estimated_tokens", "system_prompt_addition", "debug", "covered_source_keys")
     MESSAGES_FIELD_NUMBER: _ClassVar[int]
     ESTIMATED_TOKENS_FIELD_NUMBER: _ClassVar[int]
     SYSTEM_PROMPT_ADDITION_FIELD_NUMBER: _ClassVar[int]
     DEBUG_FIELD_NUMBER: _ClassVar[int]
+    COVERED_SOURCE_KEYS_FIELD_NUMBER: _ClassVar[int]
     messages: _containers.RepeatedCompositeFieldContainer[KernelMessage]
     estimated_tokens: int
     system_prompt_addition: str
     debug: AssemblyDebug
-    def __init__(self, messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., estimated_tokens: _Optional[int] = ..., system_prompt_addition: _Optional[str] = ..., debug: _Optional[_Union[AssemblyDebug, _Mapping]] = ...) -> None: ...
+    covered_source_keys: _containers.RepeatedScalarFieldContainer[bytes]
+    def __init__(self, messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., estimated_tokens: _Optional[int] = ..., system_prompt_addition: _Optional[str] = ..., debug: _Optional[_Union[AssemblyDebug, _Mapping]] = ..., covered_source_keys: _Optional[_Iterable[bytes]] = ...) -> None: ...
 
 class PredictedContext(_message.Message):
     __slots__ = ("id", "text", "reason")

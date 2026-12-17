@@ -625,6 +625,14 @@ export class AssembleContextInternalResponse extends Message {
      * @generated from field: libravdb.ipc.v1.AssemblyDebug debug = 4;
      */
     debug;
+    /**
+     * Exact coverage of the active projection. SHA-256 of the source identity,
+     * NUL, role, NUL, and the original wire content. Identity is "id:" + host
+     * ID or "index:" + decimal wire index for positional matching.
+     *
+     * @generated from field: repeated bytes covered_source_keys = 5;
+     */
+    coveredSourceKeys = [];
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -636,6 +644,7 @@ export class AssembleContextInternalResponse extends Message {
         { no: 2, name: "estimated_tokens", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
         { no: 3, name: "system_prompt_addition", kind: "scalar", T: 9 /* ScalarType.STRING */ },
         { no: 4, name: "debug", kind: "message", T: AssemblyDebug },
+        { no: 5, name: "covered_source_keys", kind: "scalar", T: 12 /* ScalarType.BYTES */, repeated: true },
     ]);
     static fromBinary(bytes, options) {
         return new AssembleContextInternalResponse().fromBinary(bytes, options);

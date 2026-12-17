@@ -434,6 +434,14 @@ export declare class AssembleContextInternalResponse extends Message<AssembleCon
      * @generated from field: libravdb.ipc.v1.AssemblyDebug debug = 4;
      */
     debug?: AssemblyDebug;
+    /**
+     * Exact coverage of the active projection. SHA-256 of the source identity,
+     * NUL, role, NUL, and the original wire content. Identity is "id:" + host
+     * ID or "index:" + decimal wire index for positional matching.
+     *
+     * @generated from field: repeated bytes covered_source_keys = 5;
+     */
+    coveredSourceKeys: Uint8Array[];
     constructor(data?: PartialMessage<AssembleContextInternalResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AssembleContextInternalResponse";
