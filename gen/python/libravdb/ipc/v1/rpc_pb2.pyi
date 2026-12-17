@@ -172,14 +172,30 @@ class AssembleContextInternalResponse(_message.Message):
     def __init__(self, messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., estimated_tokens: _Optional[int] = ..., system_prompt_addition: _Optional[str] = ..., debug: _Optional[_Union[AssemblyDebug, _Mapping]] = ..., covered_source_keys: _Optional[_Iterable[bytes]] = ...) -> None: ...
 
 class PredictedContext(_message.Message):
-    __slots__ = ("id", "text", "reason")
+    __slots__ = ("id", "text", "reason", "collection", "score", "source_kind", "source_generation", "record_version", "horizon", "expires_at_ms", "evidence_flags")
     ID_FIELD_NUMBER: _ClassVar[int]
     TEXT_FIELD_NUMBER: _ClassVar[int]
     REASON_FIELD_NUMBER: _ClassVar[int]
+    COLLECTION_FIELD_NUMBER: _ClassVar[int]
+    SCORE_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_KIND_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_GENERATION_FIELD_NUMBER: _ClassVar[int]
+    RECORD_VERSION_FIELD_NUMBER: _ClassVar[int]
+    HORIZON_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_MS_FIELD_NUMBER: _ClassVar[int]
+    EVIDENCE_FLAGS_FIELD_NUMBER: _ClassVar[int]
     id: str
     text: str
     reason: str
-    def __init__(self, id: _Optional[str] = ..., text: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+    collection: str
+    score: float
+    source_kind: str
+    source_generation: int
+    record_version: int
+    horizon: int
+    expires_at_ms: int
+    evidence_flags: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., text: _Optional[str] = ..., reason: _Optional[str] = ..., collection: _Optional[str] = ..., score: _Optional[float] = ..., source_kind: _Optional[str] = ..., source_generation: _Optional[int] = ..., record_version: _Optional[int] = ..., horizon: _Optional[int] = ..., expires_at_ms: _Optional[int] = ..., evidence_flags: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class AssemblyDebug(_message.Message):
     __slots__ = ("recovery_trigger_fired", "cross_session_raw_recovery", "recovery_reserve_tokens", "recovery_deduped_order", "recovery_fitted_order")
@@ -837,7 +853,7 @@ class IngestMessageKernelResponse(_message.Message):
     def __init__(self, ok: bool = ..., ingested: _Optional[int] = ...) -> None: ...
 
 class BeforeTurnKernelRequest(_message.Message):
-    __slots__ = ("session_id", "session_key", "user_id", "messages", "pre_prompt_message_count", "is_heartbeat", "cursor", "query_hint")
+    __slots__ = ("session_id", "session_key", "user_id", "messages", "pre_prompt_message_count", "is_heartbeat", "cursor", "query_hint", "pending_predictions")
     SESSION_ID_FIELD_NUMBER: _ClassVar[int]
     SESSION_KEY_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -846,6 +862,7 @@ class BeforeTurnKernelRequest(_message.Message):
     IS_HEARTBEAT_FIELD_NUMBER: _ClassVar[int]
     CURSOR_FIELD_NUMBER: _ClassVar[int]
     QUERY_HINT_FIELD_NUMBER: _ClassVar[int]
+    PENDING_PREDICTIONS_FIELD_NUMBER: _ClassVar[int]
     session_id: str
     session_key: str
     user_id: str
@@ -854,19 +871,22 @@ class BeforeTurnKernelRequest(_message.Message):
     is_heartbeat: bool
     cursor: SessionSyncCursor
     query_hint: str
-    def __init__(self, session_id: _Optional[str] = ..., session_key: _Optional[str] = ..., user_id: _Optional[str] = ..., messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., pre_prompt_message_count: _Optional[int] = ..., is_heartbeat: bool = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., query_hint: _Optional[str] = ...) -> None: ...
+    pending_predictions: _containers.RepeatedCompositeFieldContainer[PredictedContext]
+    def __init__(self, session_id: _Optional[str] = ..., session_key: _Optional[str] = ..., user_id: _Optional[str] = ..., messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., pre_prompt_message_count: _Optional[int] = ..., is_heartbeat: bool = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., query_hint: _Optional[str] = ..., pending_predictions: _Optional[_Iterable[_Union[PredictedContext, _Mapping]]] = ...) -> None: ...
 
 class BeforeTurnKernelResponse(_message.Message):
-    __slots__ = ("ok", "predictions", "cursor", "cross_session_recall_triggered")
+    __slots__ = ("ok", "predictions", "cursor", "cross_session_recall_triggered", "validated_prediction_indices")
     OK_FIELD_NUMBER: _ClassVar[int]
     PREDICTIONS_FIELD_NUMBER: _ClassVar[int]
     CURSOR_FIELD_NUMBER: _ClassVar[int]
     CROSS_SESSION_RECALL_TRIGGERED_FIELD_NUMBER: _ClassVar[int]
+    VALIDATED_PREDICTION_INDICES_FIELD_NUMBER: _ClassVar[int]
     ok: bool
     predictions: _containers.RepeatedCompositeFieldContainer[PredictedContext]
     cursor: SessionSyncCursor
     cross_session_recall_triggered: bool
-    def __init__(self, ok: bool = ..., predictions: _Optional[_Iterable[_Union[PredictedContext, _Mapping]]] = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., cross_session_recall_triggered: bool = ...) -> None: ...
+    validated_prediction_indices: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, ok: bool = ..., predictions: _Optional[_Iterable[_Union[PredictedContext, _Mapping]]] = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., cross_session_recall_triggered: bool = ..., validated_prediction_indices: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class AfterTurnKernelRequest(_message.Message):
     __slots__ = ("session_id", "session_key", "user_id", "messages", "pre_prompt_message_count", "is_heartbeat", "cursor", "compact_session_token_budget")
