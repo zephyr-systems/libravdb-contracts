@@ -645,12 +645,16 @@ message AfterTurnKernelRequest {
   int32 pre_prompt_message_count = 5;
   bool is_heartbeat = 6;
   SessionSyncCursor cursor = 7;
+  // Omitted uses daemon defaults. Zero disables automatic compaction.
+  optional int32 compact_session_token_budget = 8;
 }
 
 message AfterTurnKernelResponse {
   bool ok = 1;
   repeated PredictedContext predictions = 2;
   SessionSyncCursor cursor = 3;
+  // Chain immediately before a cursorless seed appended to existing history.
+  string seed_parent_hash = 4;
 }
 
 message AssembleContextInternalRequest {
