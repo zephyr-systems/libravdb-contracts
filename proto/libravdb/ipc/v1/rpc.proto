@@ -141,6 +141,10 @@ message AssembleContextInternalResponse {
   int32 estimated_tokens = 2;
   string system_prompt_addition = 3;
   AssemblyDebug debug = 4;
+  // Exact coverage of the active projection. SHA-256 of the source identity,
+  // NUL, role, NUL, and the original wire content. Identity is "id:" + host
+  // ID or "index:" + decimal wire index for positional matching.
+  repeated bytes covered_source_keys = 5;
 }
 
 message PredictedContext {
@@ -641,12 +645,16 @@ message AfterTurnKernelRequest {
   int32 pre_prompt_message_count = 5;
   bool is_heartbeat = 6;
   SessionSyncCursor cursor = 7;
+  // Omitted uses daemon defaults. Zero disables automatic compaction.
+  optional int32 compact_session_token_budget = 8;
 }
 
 message AfterTurnKernelResponse {
   bool ok = 1;
   repeated PredictedContext predictions = 2;
   SessionSyncCursor cursor = 3;
+  // Chain immediately before a cursorless seed appended to existing history.
+  string seed_parent_hash = 4;
 }
 
 message AssembleContextInternalRequest {

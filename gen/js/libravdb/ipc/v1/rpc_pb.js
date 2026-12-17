@@ -625,6 +625,14 @@ export class AssembleContextInternalResponse extends Message {
      * @generated from field: libravdb.ipc.v1.AssemblyDebug debug = 4;
      */
     debug;
+    /**
+     * Exact coverage of the active projection. SHA-256 of the source identity,
+     * NUL, role, NUL, and the original wire content. Identity is "id:" + host
+     * ID or "index:" + decimal wire index for positional matching.
+     *
+     * @generated from field: repeated bytes covered_source_keys = 5;
+     */
+    coveredSourceKeys = [];
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -636,6 +644,7 @@ export class AssembleContextInternalResponse extends Message {
         { no: 2, name: "estimated_tokens", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
         { no: 3, name: "system_prompt_addition", kind: "scalar", T: 9 /* ScalarType.STRING */ },
         { no: 4, name: "debug", kind: "message", T: AssemblyDebug },
+        { no: 5, name: "covered_source_keys", kind: "scalar", T: 12 /* ScalarType.BYTES */, repeated: true },
     ]);
     static fromBinary(bytes, options) {
         return new AssembleContextInternalResponse().fromBinary(bytes, options);
@@ -3338,6 +3347,12 @@ export class AfterTurnKernelRequest extends Message {
      * @generated from field: libravdb.ipc.v1.SessionSyncCursor cursor = 7;
      */
     cursor;
+    /**
+     * Omitted uses daemon defaults. Zero disables automatic compaction.
+     *
+     * @generated from field: optional int32 compact_session_token_budget = 8;
+     */
+    compactSessionTokenBudget;
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -3352,6 +3367,7 @@ export class AfterTurnKernelRequest extends Message {
         { no: 5, name: "pre_prompt_message_count", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
         { no: 6, name: "is_heartbeat", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
         { no: 7, name: "cursor", kind: "message", T: SessionSyncCursor },
+        { no: 8, name: "compact_session_token_budget", kind: "scalar", T: 5 /* ScalarType.INT32 */, opt: true },
     ]);
     static fromBinary(bytes, options) {
         return new AfterTurnKernelRequest().fromBinary(bytes, options);
@@ -3382,6 +3398,12 @@ export class AfterTurnKernelResponse extends Message {
      * @generated from field: libravdb.ipc.v1.SessionSyncCursor cursor = 3;
      */
     cursor;
+    /**
+     * Chain immediately before a cursorless seed appended to existing history.
+     *
+     * @generated from field: string seed_parent_hash = 4;
+     */
+    seedParentHash = "";
     constructor(data) {
         super();
         proto3.util.initPartial(data, this);
@@ -3392,6 +3414,7 @@ export class AfterTurnKernelResponse extends Message {
         { no: 1, name: "ok", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
         { no: 2, name: "predictions", kind: "message", T: PredictedContext, repeated: true },
         { no: 3, name: "cursor", kind: "message", T: SessionSyncCursor },
+        { no: 4, name: "seed_parent_hash", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     ]);
     static fromBinary(bytes, options) {
         return new AfterTurnKernelResponse().fromBinary(bytes, options);

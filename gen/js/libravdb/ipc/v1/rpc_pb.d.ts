@@ -434,6 +434,14 @@ export declare class AssembleContextInternalResponse extends Message<AssembleCon
      * @generated from field: libravdb.ipc.v1.AssemblyDebug debug = 4;
      */
     debug?: AssemblyDebug;
+    /**
+     * Exact coverage of the active projection. SHA-256 of the source identity,
+     * NUL, role, NUL, and the original wire content. Identity is "id:" + host
+     * ID or "index:" + decimal wire index for positional matching.
+     *
+     * @generated from field: repeated bytes covered_source_keys = 5;
+     */
+    coveredSourceKeys: Uint8Array[];
     constructor(data?: PartialMessage<AssembleContextInternalResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AssembleContextInternalResponse";
@@ -2218,6 +2226,12 @@ export declare class AfterTurnKernelRequest extends Message<AfterTurnKernelReque
      * @generated from field: libravdb.ipc.v1.SessionSyncCursor cursor = 7;
      */
     cursor?: SessionSyncCursor;
+    /**
+     * Omitted uses daemon defaults. Zero disables automatic compaction.
+     *
+     * @generated from field: optional int32 compact_session_token_budget = 8;
+     */
+    compactSessionTokenBudget?: number;
     constructor(data?: PartialMessage<AfterTurnKernelRequest>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AfterTurnKernelRequest";
@@ -2243,6 +2257,12 @@ export declare class AfterTurnKernelResponse extends Message<AfterTurnKernelResp
      * @generated from field: libravdb.ipc.v1.SessionSyncCursor cursor = 3;
      */
     cursor?: SessionSyncCursor;
+    /**
+     * Chain immediately before a cursorless seed appended to existing history.
+     *
+     * @generated from field: string seed_parent_hash = 4;
+     */
+    seedParentHash: string;
     constructor(data?: PartialMessage<AfterTurnKernelResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AfterTurnKernelResponse";

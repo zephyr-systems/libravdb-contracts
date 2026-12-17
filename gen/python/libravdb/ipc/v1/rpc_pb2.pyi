@@ -158,16 +158,18 @@ class SessionSyncCursor(_message.Message):
     def __init__(self, last_processed_index: _Optional[int] = ..., session_version: _Optional[int] = ..., manifest_tail_hash: _Optional[str] = ...) -> None: ...
 
 class AssembleContextInternalResponse(_message.Message):
-    __slots__ = ("messages", "estimated_tokens", "system_prompt_addition", "debug")
+    __slots__ = ("messages", "estimated_tokens", "system_prompt_addition", "debug", "covered_source_keys")
     MESSAGES_FIELD_NUMBER: _ClassVar[int]
     ESTIMATED_TOKENS_FIELD_NUMBER: _ClassVar[int]
     SYSTEM_PROMPT_ADDITION_FIELD_NUMBER: _ClassVar[int]
     DEBUG_FIELD_NUMBER: _ClassVar[int]
+    COVERED_SOURCE_KEYS_FIELD_NUMBER: _ClassVar[int]
     messages: _containers.RepeatedCompositeFieldContainer[KernelMessage]
     estimated_tokens: int
     system_prompt_addition: str
     debug: AssemblyDebug
-    def __init__(self, messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., estimated_tokens: _Optional[int] = ..., system_prompt_addition: _Optional[str] = ..., debug: _Optional[_Union[AssemblyDebug, _Mapping]] = ...) -> None: ...
+    covered_source_keys: _containers.RepeatedScalarFieldContainer[bytes]
+    def __init__(self, messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., estimated_tokens: _Optional[int] = ..., system_prompt_addition: _Optional[str] = ..., debug: _Optional[_Union[AssemblyDebug, _Mapping]] = ..., covered_source_keys: _Optional[_Iterable[bytes]] = ...) -> None: ...
 
 class PredictedContext(_message.Message):
     __slots__ = ("id", "text", "reason")
@@ -867,7 +869,7 @@ class BeforeTurnKernelResponse(_message.Message):
     def __init__(self, ok: bool = ..., predictions: _Optional[_Iterable[_Union[PredictedContext, _Mapping]]] = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., cross_session_recall_triggered: bool = ...) -> None: ...
 
 class AfterTurnKernelRequest(_message.Message):
-    __slots__ = ("session_id", "session_key", "user_id", "messages", "pre_prompt_message_count", "is_heartbeat", "cursor")
+    __slots__ = ("session_id", "session_key", "user_id", "messages", "pre_prompt_message_count", "is_heartbeat", "cursor", "compact_session_token_budget")
     SESSION_ID_FIELD_NUMBER: _ClassVar[int]
     SESSION_KEY_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -875,6 +877,7 @@ class AfterTurnKernelRequest(_message.Message):
     PRE_PROMPT_MESSAGE_COUNT_FIELD_NUMBER: _ClassVar[int]
     IS_HEARTBEAT_FIELD_NUMBER: _ClassVar[int]
     CURSOR_FIELD_NUMBER: _ClassVar[int]
+    COMPACT_SESSION_TOKEN_BUDGET_FIELD_NUMBER: _ClassVar[int]
     session_id: str
     session_key: str
     user_id: str
@@ -882,17 +885,20 @@ class AfterTurnKernelRequest(_message.Message):
     pre_prompt_message_count: int
     is_heartbeat: bool
     cursor: SessionSyncCursor
-    def __init__(self, session_id: _Optional[str] = ..., session_key: _Optional[str] = ..., user_id: _Optional[str] = ..., messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., pre_prompt_message_count: _Optional[int] = ..., is_heartbeat: bool = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ...) -> None: ...
+    compact_session_token_budget: int
+    def __init__(self, session_id: _Optional[str] = ..., session_key: _Optional[str] = ..., user_id: _Optional[str] = ..., messages: _Optional[_Iterable[_Union[KernelMessage, _Mapping]]] = ..., pre_prompt_message_count: _Optional[int] = ..., is_heartbeat: bool = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., compact_session_token_budget: _Optional[int] = ...) -> None: ...
 
 class AfterTurnKernelResponse(_message.Message):
-    __slots__ = ("ok", "predictions", "cursor")
+    __slots__ = ("ok", "predictions", "cursor", "seed_parent_hash")
     OK_FIELD_NUMBER: _ClassVar[int]
     PREDICTIONS_FIELD_NUMBER: _ClassVar[int]
     CURSOR_FIELD_NUMBER: _ClassVar[int]
+    SEED_PARENT_HASH_FIELD_NUMBER: _ClassVar[int]
     ok: bool
     predictions: _containers.RepeatedCompositeFieldContainer[PredictedContext]
     cursor: SessionSyncCursor
-    def __init__(self, ok: bool = ..., predictions: _Optional[_Iterable[_Union[PredictedContext, _Mapping]]] = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ...) -> None: ...
+    seed_parent_hash: str
+    def __init__(self, ok: bool = ..., predictions: _Optional[_Iterable[_Union[PredictedContext, _Mapping]]] = ..., cursor: _Optional[_Union[SessionSyncCursor, _Mapping]] = ..., seed_parent_hash: _Optional[str] = ...) -> None: ...
 
 class AssembleContextInternalRequest(_message.Message):
     __slots__ = ("session_id", "session_key", "user_id", "messages", "token_budget", "prompt", "emit_debug", "config")
