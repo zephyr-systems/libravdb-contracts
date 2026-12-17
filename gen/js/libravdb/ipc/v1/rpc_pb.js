@@ -4837,4 +4837,655 @@ export class ExportDatabaseResponse extends Message {
         return proto3.util.equals(ExportDatabaseResponse, a, b);
     }
 }
+/**
+ * @generated from message libravdb.ipc.v1.QueryMemoryRequest
+ */
+export class QueryMemoryRequest extends Message {
+    /**
+     * @generated from field: string query = 1;
+     */
+    query = "";
+    /**
+     * @generated from field: repeated string collections = 2;
+     */
+    collections = [];
+    /**
+     * @generated from field: string operation = 3;
+     */
+    operation = "";
+    /**
+     * @generated from field: map<string, string> operands = 4;
+     */
+    operands = {};
+    /**
+     * @generated from field: string unit = 5;
+     */
+    unit = "";
+    /**
+     * @generated from field: string zone = 6;
+     */
+    zone = "";
+    /**
+     * @generated from field: libravdb.ipc.v1.MemoryHistory history = 7;
+     */
+    history;
+    /**
+     * @generated from field: string domain = 8;
+     */
+    domain = "";
+    /**
+     * @generated from field: string predicate = 9;
+     */
+    predicate = "";
+    /**
+     * @generated from field: string kind = 10;
+     */
+    kind = "";
+    /**
+     * @generated from field: repeated string signals = 11;
+     */
+    signals = [];
+    /**
+     * @generated from field: uint32 max_evidence = 12;
+     */
+    maxEvidence = 0;
+    /**
+     * @generated from field: uint32 max_rounds = 13;
+     */
+    maxRounds = 0;
+    /**
+     * @generated from field: string reference_time = 14;
+     */
+    referenceTime = "";
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryConstraint constraints = 15;
+     */
+    constraints = [];
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.QueryMemoryRequest";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "query", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 2, name: "collections", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
+        { no: 3, name: "operation", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 4, name: "operands", kind: "map", K: 9 /* ScalarType.STRING */, V: { kind: "scalar", T: 9 /* ScalarType.STRING */ } },
+        { no: 5, name: "unit", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 6, name: "zone", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 7, name: "history", kind: "message", T: MemoryHistory },
+        { no: 8, name: "domain", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 9, name: "predicate", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 10, name: "kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 11, name: "signals", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
+        { no: 12, name: "max_evidence", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 13, name: "max_rounds", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 14, name: "reference_time", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 15, name: "constraints", kind: "message", T: MemoryConstraint, repeated: true },
+    ]);
+    static fromBinary(bytes, options) {
+        return new QueryMemoryRequest().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new QueryMemoryRequest().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new QueryMemoryRequest().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(QueryMemoryRequest, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryConstraint
+ */
+export class MemoryConstraint extends Message {
+    /**
+     * @generated from field: string op = 1;
+     */
+    op = "";
+    /**
+     * @generated from field: string left = 2;
+     */
+    left = "";
+    /**
+     * @generated from field: string right = 3;
+     */
+    right = "";
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryConstraint";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "op", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 2, name: "left", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 3, name: "right", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryConstraint().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryConstraint().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryConstraint().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryConstraint, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryCut
+ */
+export class MemoryCut extends Message {
+    /**
+     * @generated from oneof libravdb.ipc.v1.MemoryCut.knowledge
+     */
+    knowledge = { case: undefined };
+    /**
+     * @generated from field: string valid_at = 3;
+     */
+    validAt = "";
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryCut";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "known_lsn", kind: "scalar", T: 4 /* ScalarType.UINT64 */, oneof: "knowledge" },
+        { no: 2, name: "known_at", kind: "scalar", T: 9 /* ScalarType.STRING */, oneof: "knowledge" },
+        { no: 3, name: "valid_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryCut().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryCut().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryCut().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryCut, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryHistory
+ */
+export class MemoryHistory extends Message {
+    /**
+     * @generated from field: repeated string keys = 1;
+     */
+    keys = [];
+    /**
+     * @generated from field: libravdb.ipc.v1.MemoryCut left = 2;
+     */
+    left;
+    /**
+     * @generated from field: libravdb.ipc.v1.MemoryCut right = 3;
+     */
+    right;
+    /**
+     * @generated from field: string from = 4;
+     */
+    from = "";
+    /**
+     * @generated from field: string until = 5;
+     */
+    until = "";
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryHistory";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "keys", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
+        { no: 2, name: "left", kind: "message", T: MemoryCut },
+        { no: 3, name: "right", kind: "message", T: MemoryCut },
+        { no: 4, name: "from", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 5, name: "until", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryHistory().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryHistory().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryHistory().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryHistory, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryChange
+ */
+export class MemoryChange extends Message {
+    /**
+     * @generated from field: string key = 1;
+     */
+    key = "";
+    /**
+     * @generated from field: string change = 2;
+     */
+    change = "";
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryWitness versions = 3;
+     */
+    versions = [];
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryChange";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "key", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 2, name: "change", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 3, name: "versions", kind: "message", T: MemoryWitness, repeated: true },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryChange().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryChange().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryChange().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryChange, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryChanges
+ */
+export class MemoryChanges extends Message {
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryChange entries = 1;
+     */
+    entries = [];
+    /**
+     * @generated from field: repeated uint64 cuts = 2;
+     */
+    cuts = [];
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryChanges";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "entries", kind: "message", T: MemoryChange, repeated: true },
+        { no: 2, name: "cuts", kind: "scalar", T: 4 /* ScalarType.UINT64 */, repeated: true },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryChanges().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryChanges().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryChanges().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryChanges, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryReasons
+ */
+export class MemoryReasons extends Message {
+    /**
+     * @generated from field: repeated string reasons = 1;
+     */
+    reasons = [];
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryLink edges = 2;
+     */
+    edges = [];
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryReasons";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "reasons", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
+        { no: 2, name: "edges", kind: "message", T: MemoryLink, repeated: true },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryReasons().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryReasons().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryReasons().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryReasons, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryLink
+ */
+export class MemoryLink extends Message {
+    /**
+     * @generated from field: uint32 cause_index = 1;
+     */
+    causeIndex = 0;
+    /**
+     * @generated from field: uint32 effect_index = 2;
+     */
+    effectIndex = 0;
+    /**
+     * @generated from field: string kind = 3;
+     */
+    kind = "";
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryLink";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "cause_index", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 2, name: "effect_index", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 3, name: "kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryLink().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryLink().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryLink().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryLink, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryRange
+ */
+export class MemoryRange extends Message {
+    /**
+     * @generated from field: sint64 minimum = 1;
+     */
+    minimum = protoInt64.zero;
+    /**
+     * @generated from field: sint64 maximum = 2;
+     */
+    maximum = protoInt64.zero;
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryRange";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "minimum", kind: "scalar", T: 18 /* ScalarType.SINT64 */ },
+        { no: 2, name: "maximum", kind: "scalar", T: 18 /* ScalarType.SINT64 */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryRange().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryRange().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryRange().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryRange, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.MemoryWitness
+ */
+export class MemoryWitness extends Message {
+    /**
+     * @generated from field: string operand = 1;
+     */
+    operand = "";
+    /**
+     * @generated from field: string collection = 2;
+     */
+    collection = "";
+    /**
+     * @generated from field: string record_id = 3;
+     */
+    recordId = "";
+    /**
+     * @generated from field: uint64 version = 4;
+     */
+    version = protoInt64.zero;
+    /**
+     * @generated from field: string quote = 5;
+     */
+    quote = "";
+    /**
+     * @generated from field: uint32 start_byte = 6;
+     */
+    startByte = 0;
+    /**
+     * @generated from field: uint32 end_byte = 7;
+     */
+    endByte = 0;
+    /**
+     * @generated from field: string event_time = 8;
+     */
+    eventTime = "";
+    /**
+     * @generated from field: string precision = 9;
+     */
+    precision = "";
+    /**
+     * @generated from field: uint64 snapshot = 10;
+     */
+    snapshot = protoInt64.zero;
+    /**
+     * @generated from field: string role = 11;
+     */
+    role = "";
+    /**
+     * @generated from field: string kind = 12;
+     */
+    kind = "";
+    /**
+     * @generated from field: string decision = 13;
+     */
+    decision = "";
+    /**
+     * @generated from field: string identity = 14;
+     */
+    identity = "";
+    /**
+     * @generated from field: string valid_from = 15;
+     */
+    validFrom = "";
+    /**
+     * @generated from field: string valid_until = 16;
+     */
+    validUntil = "";
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.MemoryWitness";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "operand", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 2, name: "collection", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 3, name: "record_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 4, name: "version", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+        { no: 5, name: "quote", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 6, name: "start_byte", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 7, name: "end_byte", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 8, name: "event_time", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 9, name: "precision", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 10, name: "snapshot", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+        { no: 11, name: "role", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 12, name: "kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 13, name: "decision", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 14, name: "identity", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 15, name: "valid_from", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 16, name: "valid_until", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new MemoryWitness().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new MemoryWitness().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new MemoryWitness().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(MemoryWitness, a, b);
+    }
+}
+/**
+ * @generated from message libravdb.ipc.v1.QueryMemoryResponse
+ */
+export class QueryMemoryResponse extends Message {
+    /**
+     * @generated from field: uint32 schema_version = 1;
+     */
+    schemaVersion = 0;
+    /**
+     * @generated from field: string operation = 2;
+     */
+    operation = "";
+    /**
+     * @generated from field: libravdb.ipc.v1.QueryMemoryResponse.Status status = 3;
+     */
+    status = QueryMemoryResponse_Status.UNSPECIFIED;
+    /**
+     * @generated from field: repeated libravdb.ipc.v1.MemoryWitness evidence = 4;
+     */
+    evidence = [];
+    /**
+     * @generated from field: repeated string missing = 5;
+     */
+    missing = [];
+    /**
+     * @generated from field: string unit = 6;
+     */
+    unit = "";
+    /**
+     * @generated from field: string stop = 7;
+     */
+    stop = "";
+    /**
+     * @generated from oneof libravdb.ipc.v1.QueryMemoryResponse.result
+     */
+    result = { case: undefined };
+    /**
+     * @generated from field: string coverage = 15;
+     */
+    coverage = "";
+    /**
+     * @generated from field: uint32 rounds = 16;
+     */
+    rounds = 0;
+    /**
+     * @generated from field: bool truncated = 17;
+     */
+    truncated = false;
+    /**
+     * @generated from field: optional uint64 lower_bound = 18;
+     */
+    lowerBound;
+    /**
+     * @generated from field: string clarification = 19;
+     */
+    clarification = "";
+    constructor(data) {
+        super();
+        proto3.util.initPartial(data, this);
+    }
+    static runtime = proto3;
+    static typeName = "libravdb.ipc.v1.QueryMemoryResponse";
+    static fields = proto3.util.newFieldList(() => [
+        { no: 1, name: "schema_version", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 2, name: "operation", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 3, name: "status", kind: "enum", T: proto3.getEnumType(QueryMemoryResponse_Status) },
+        { no: 4, name: "evidence", kind: "message", T: MemoryWitness, repeated: true },
+        { no: 5, name: "missing", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
+        { no: 6, name: "unit", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 7, name: "stop", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 8, name: "duration", kind: "scalar", T: 18 /* ScalarType.SINT64 */, oneof: "result" },
+        { no: 9, name: "time", kind: "scalar", T: 9 /* ScalarType.STRING */, oneof: "result" },
+        { no: 10, name: "order", kind: "scalar", T: 9 /* ScalarType.STRING */, oneof: "result" },
+        { no: 11, name: "explanation", kind: "message", T: MemoryReasons, oneof: "result" },
+        { no: 12, name: "history", kind: "message", T: MemoryChanges, oneof: "result" },
+        { no: 13, name: "count", kind: "scalar", T: 4 /* ScalarType.UINT64 */, oneof: "result" },
+        { no: 14, name: "bounds", kind: "message", T: MemoryRange, oneof: "result" },
+        { no: 15, name: "coverage", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+        { no: 16, name: "rounds", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+        { no: 17, name: "truncated", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+        { no: 18, name: "lower_bound", kind: "scalar", T: 4 /* ScalarType.UINT64 */, opt: true },
+        { no: 19, name: "clarification", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    ]);
+    static fromBinary(bytes, options) {
+        return new QueryMemoryResponse().fromBinary(bytes, options);
+    }
+    static fromJson(jsonValue, options) {
+        return new QueryMemoryResponse().fromJson(jsonValue, options);
+    }
+    static fromJsonString(jsonString, options) {
+        return new QueryMemoryResponse().fromJsonString(jsonString, options);
+    }
+    static equals(a, b) {
+        return proto3.util.equals(QueryMemoryResponse, a, b);
+    }
+}
+/**
+ * @generated from enum libravdb.ipc.v1.QueryMemoryResponse.Status
+ */
+export var QueryMemoryResponse_Status;
+(function (QueryMemoryResponse_Status) {
+    /**
+     * @generated from enum value: STATUS_UNSPECIFIED = 0;
+     */
+    QueryMemoryResponse_Status[QueryMemoryResponse_Status["UNSPECIFIED"] = 0] = "UNSPECIFIED";
+    /**
+     * @generated from enum value: STATUS_RESOLVED = 1;
+     */
+    QueryMemoryResponse_Status[QueryMemoryResponse_Status["RESOLVED"] = 1] = "RESOLVED";
+    /**
+     * @generated from enum value: STATUS_PARTIAL = 2;
+     */
+    QueryMemoryResponse_Status[QueryMemoryResponse_Status["PARTIAL"] = 2] = "PARTIAL";
+    /**
+     * @generated from enum value: STATUS_INSUFFICIENT_EVIDENCE = 3;
+     */
+    QueryMemoryResponse_Status[QueryMemoryResponse_Status["INSUFFICIENT_EVIDENCE"] = 3] = "INSUFFICIENT_EVIDENCE";
+    /**
+     * @generated from enum value: STATUS_AMBIGUOUS = 4;
+     */
+    QueryMemoryResponse_Status[QueryMemoryResponse_Status["AMBIGUOUS"] = 4] = "AMBIGUOUS";
+    /**
+     * @generated from enum value: STATUS_CONTRADICTORY = 5;
+     */
+    QueryMemoryResponse_Status[QueryMemoryResponse_Status["CONTRADICTORY"] = 5] = "CONTRADICTORY";
+})(QueryMemoryResponse_Status || (QueryMemoryResponse_Status = {}));
+// Retrieve enum metadata with: proto3.getEnumType(QueryMemoryResponse_Status)
+proto3.util.setEnumType(QueryMemoryResponse_Status, "libravdb.ipc.v1.QueryMemoryResponse.Status", [
+    { no: 0, name: "STATUS_UNSPECIFIED" },
+    { no: 1, name: "STATUS_RESOLVED" },
+    { no: 2, name: "STATUS_PARTIAL" },
+    { no: 3, name: "STATUS_INSUFFICIENT_EVIDENCE" },
+    { no: 4, name: "STATUS_AMBIGUOUS" },
+    { no: 5, name: "STATUS_CONTRADICTORY" },
+]);
 //# sourceMappingURL=rpc_pb.js.map
