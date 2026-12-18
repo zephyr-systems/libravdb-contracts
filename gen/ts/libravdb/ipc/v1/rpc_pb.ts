@@ -749,6 +749,15 @@ export class AssembleContextInternalResponse extends Message<AssembleContextInte
    */
   debug?: AssemblyDebug;
 
+  /**
+   * Exact coverage of the active projection. SHA-256 of the source identity,
+   * NUL, role, NUL, and the original wire content. Identity is "id:" + host
+   * ID or "index:" + decimal wire index for positional matching.
+   *
+   * @generated from field: repeated bytes covered_source_keys = 5;
+   */
+  coveredSourceKeys: Uint8Array[] = [];
+
   constructor(data?: PartialMessage<AssembleContextInternalResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -761,6 +770,7 @@ export class AssembleContextInternalResponse extends Message<AssembleContextInte
     { no: 2, name: "estimated_tokens", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 3, name: "system_prompt_addition", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 4, name: "debug", kind: "message", T: AssemblyDebug },
+    { no: 5, name: "covered_source_keys", kind: "scalar", T: 12 /* ScalarType.BYTES */, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AssembleContextInternalResponse {
@@ -799,6 +809,48 @@ export class PredictedContext extends Message<PredictedContext> {
    */
   reason = "";
 
+  /**
+   * @generated from field: string collection = 4;
+   */
+  collection = "";
+
+  /**
+   * Ranking score, not a calibrated probability.
+   *
+   * @generated from field: double score = 5;
+   */
+  score = 0;
+
+  /**
+   * @generated from field: string source_kind = 6;
+   */
+  sourceKind = "";
+
+  /**
+   * @generated from field: uint64 source_generation = 7;
+   */
+  sourceGeneration = protoInt64.zero;
+
+  /**
+   * @generated from field: uint64 record_version = 8;
+   */
+  recordVersion = protoInt64.zero;
+
+  /**
+   * @generated from field: uint32 horizon = 9;
+   */
+  horizon = 0;
+
+  /**
+   * @generated from field: int64 expires_at_ms = 10;
+   */
+  expiresAtMs = protoInt64.zero;
+
+  /**
+   * @generated from field: repeated string evidence_flags = 11;
+   */
+  evidenceFlags: string[] = [];
+
   constructor(data?: PartialMessage<PredictedContext>) {
     super();
     proto3.util.initPartial(data, this);
@@ -810,6 +862,14 @@ export class PredictedContext extends Message<PredictedContext> {
     { no: 1, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 2, name: "text", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 3, name: "reason", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 4, name: "collection", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "score", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 6, name: "source_kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 7, name: "source_generation", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+    { no: 8, name: "record_version", kind: "scalar", T: 4 /* ScalarType.UINT64 */ },
+    { no: 9, name: "horizon", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+    { no: 10, name: "expires_at_ms", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 11, name: "evidence_flags", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): PredictedContext {
@@ -3917,6 +3977,13 @@ export class BeforeTurnKernelRequest extends Message<BeforeTurnKernelRequest> {
    */
   queryHint = "";
 
+  /**
+   * Only identity and version fields are needed. Text and score are ignored.
+   *
+   * @generated from field: repeated libravdb.ipc.v1.PredictedContext pending_predictions = 9;
+   */
+  pendingPredictions: PredictedContext[] = [];
+
   constructor(data?: PartialMessage<BeforeTurnKernelRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -3933,6 +4000,7 @@ export class BeforeTurnKernelRequest extends Message<BeforeTurnKernelRequest> {
     { no: 6, name: "is_heartbeat", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 7, name: "cursor", kind: "message", T: SessionSyncCursor },
     { no: 8, name: "query_hint", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 9, name: "pending_predictions", kind: "message", T: PredictedContext, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): BeforeTurnKernelRequest {
@@ -3978,6 +4046,13 @@ export class BeforeTurnKernelResponse extends Message<BeforeTurnKernelResponse> 
    */
   crossSessionRecallTriggered = false;
 
+  /**
+   * Zero-based positions in this request's pending_predictions.
+   *
+   * @generated from field: repeated uint32 validated_prediction_indices = 5;
+   */
+  validatedPredictionIndices: number[] = [];
+
   constructor(data?: PartialMessage<BeforeTurnKernelResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -3990,6 +4065,7 @@ export class BeforeTurnKernelResponse extends Message<BeforeTurnKernelResponse> 
     { no: 2, name: "predictions", kind: "message", T: PredictedContext, repeated: true },
     { no: 3, name: "cursor", kind: "message", T: SessionSyncCursor },
     { no: 4, name: "cross_session_recall_triggered", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 5, name: "validated_prediction_indices", kind: "scalar", T: 13 /* ScalarType.UINT32 */, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): BeforeTurnKernelResponse {
@@ -4048,6 +4124,13 @@ export class AfterTurnKernelRequest extends Message<AfterTurnKernelRequest> {
    */
   cursor?: SessionSyncCursor;
 
+  /**
+   * Omitted uses daemon defaults. Zero disables automatic compaction.
+   *
+   * @generated from field: optional int32 compact_session_token_budget = 8;
+   */
+  compactSessionTokenBudget?: number;
+
   constructor(data?: PartialMessage<AfterTurnKernelRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -4063,6 +4146,7 @@ export class AfterTurnKernelRequest extends Message<AfterTurnKernelRequest> {
     { no: 5, name: "pre_prompt_message_count", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 6, name: "is_heartbeat", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 7, name: "cursor", kind: "message", T: SessionSyncCursor },
+    { no: 8, name: "compact_session_token_budget", kind: "scalar", T: 5 /* ScalarType.INT32 */, opt: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AfterTurnKernelRequest {
@@ -4101,6 +4185,13 @@ export class AfterTurnKernelResponse extends Message<AfterTurnKernelResponse> {
    */
   cursor?: SessionSyncCursor;
 
+  /**
+   * Chain immediately before a cursorless seed appended to existing history.
+   *
+   * @generated from field: string seed_parent_hash = 4;
+   */
+  seedParentHash = "";
+
   constructor(data?: PartialMessage<AfterTurnKernelResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -4112,6 +4203,7 @@ export class AfterTurnKernelResponse extends Message<AfterTurnKernelResponse> {
     { no: 1, name: "ok", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 2, name: "predictions", kind: "message", T: PredictedContext, repeated: true },
     { no: 3, name: "cursor", kind: "message", T: SessionSyncCursor },
+    { no: 4, name: "seed_parent_hash", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AfterTurnKernelResponse {

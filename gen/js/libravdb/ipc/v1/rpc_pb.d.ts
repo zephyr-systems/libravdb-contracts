@@ -434,6 +434,14 @@ export declare class AssembleContextInternalResponse extends Message<AssembleCon
      * @generated from field: libravdb.ipc.v1.AssemblyDebug debug = 4;
      */
     debug?: AssemblyDebug;
+    /**
+     * Exact coverage of the active projection. SHA-256 of the source identity,
+     * NUL, role, NUL, and the original wire content. Identity is "id:" + host
+     * ID or "index:" + decimal wire index for positional matching.
+     *
+     * @generated from field: repeated bytes covered_source_keys = 5;
+     */
+    coveredSourceKeys: Uint8Array[];
     constructor(data?: PartialMessage<AssembleContextInternalResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AssembleContextInternalResponse";
@@ -459,6 +467,40 @@ export declare class PredictedContext extends Message<PredictedContext> {
      * @generated from field: string reason = 3;
      */
     reason: string;
+    /**
+     * @generated from field: string collection = 4;
+     */
+    collection: string;
+    /**
+     * Ranking score, not a calibrated probability.
+     *
+     * @generated from field: double score = 5;
+     */
+    score: number;
+    /**
+     * @generated from field: string source_kind = 6;
+     */
+    sourceKind: string;
+    /**
+     * @generated from field: uint64 source_generation = 7;
+     */
+    sourceGeneration: bigint;
+    /**
+     * @generated from field: uint64 record_version = 8;
+     */
+    recordVersion: bigint;
+    /**
+     * @generated from field: uint32 horizon = 9;
+     */
+    horizon: number;
+    /**
+     * @generated from field: int64 expires_at_ms = 10;
+     */
+    expiresAtMs: bigint;
+    /**
+     * @generated from field: repeated string evidence_flags = 11;
+     */
+    evidenceFlags: string[];
     constructor(data?: PartialMessage<PredictedContext>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.PredictedContext";
@@ -2146,6 +2188,12 @@ export declare class BeforeTurnKernelRequest extends Message<BeforeTurnKernelReq
      * @generated from field: string query_hint = 8;
      */
     queryHint: string;
+    /**
+     * Only identity and version fields are needed. Text and score are ignored.
+     *
+     * @generated from field: repeated libravdb.ipc.v1.PredictedContext pending_predictions = 9;
+     */
+    pendingPredictions: PredictedContext[];
     constructor(data?: PartialMessage<BeforeTurnKernelRequest>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.BeforeTurnKernelRequest";
@@ -2177,6 +2225,12 @@ export declare class BeforeTurnKernelResponse extends Message<BeforeTurnKernelRe
      * @generated from field: bool cross_session_recall_triggered = 4;
      */
     crossSessionRecallTriggered: boolean;
+    /**
+     * Zero-based positions in this request's pending_predictions.
+     *
+     * @generated from field: repeated uint32 validated_prediction_indices = 5;
+     */
+    validatedPredictionIndices: number[];
     constructor(data?: PartialMessage<BeforeTurnKernelResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.BeforeTurnKernelResponse";
@@ -2218,6 +2272,12 @@ export declare class AfterTurnKernelRequest extends Message<AfterTurnKernelReque
      * @generated from field: libravdb.ipc.v1.SessionSyncCursor cursor = 7;
      */
     cursor?: SessionSyncCursor;
+    /**
+     * Omitted uses daemon defaults. Zero disables automatic compaction.
+     *
+     * @generated from field: optional int32 compact_session_token_budget = 8;
+     */
+    compactSessionTokenBudget?: number;
     constructor(data?: PartialMessage<AfterTurnKernelRequest>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AfterTurnKernelRequest";
@@ -2243,6 +2303,12 @@ export declare class AfterTurnKernelResponse extends Message<AfterTurnKernelResp
      * @generated from field: libravdb.ipc.v1.SessionSyncCursor cursor = 3;
      */
     cursor?: SessionSyncCursor;
+    /**
+     * Chain immediately before a cursorless seed appended to existing history.
+     *
+     * @generated from field: string seed_parent_hash = 4;
+     */
+    seedParentHash: string;
     constructor(data?: PartialMessage<AfterTurnKernelResponse>);
     static readonly runtime: typeof proto3;
     static readonly typeName = "libravdb.ipc.v1.AfterTurnKernelResponse";

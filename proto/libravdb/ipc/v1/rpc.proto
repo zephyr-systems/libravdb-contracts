@@ -141,12 +141,24 @@ message AssembleContextInternalResponse {
   int32 estimated_tokens = 2;
   string system_prompt_addition = 3;
   AssemblyDebug debug = 4;
+  // Exact coverage of the active projection. SHA-256 of the source identity,
+  // NUL, role, NUL, and the original wire content. Identity is "id:" + host
+  // ID or "index:" + decimal wire index for positional matching.
+  repeated bytes covered_source_keys = 5;
 }
 
 message PredictedContext {
   string id = 1;
   string text = 2;
   string reason = 3;
+  string collection = 4;
+  double score = 5; // Ranking score, not a calibrated probability.
+  string source_kind = 6;
+  uint64 source_generation = 7;
+  uint64 record_version = 8;
+  uint32 horizon = 9;
+  int64 expires_at_ms = 10;
+  repeated string evidence_flags = 11;
 }
 
 // Typed debug payload for assemble_context_internal.
@@ -624,6 +636,8 @@ message BeforeTurnKernelRequest {
   bool is_heartbeat = 6;
   SessionSyncCursor cursor = 7;
   string query_hint = 8;  // optional: extracted query terms
+  // Only identity and version fields are needed. Text and score are ignored.
+  repeated PredictedContext pending_predictions = 9;
 }
 
 message BeforeTurnKernelResponse {
@@ -631,6 +645,8 @@ message BeforeTurnKernelResponse {
   repeated PredictedContext predictions = 2;  // retrieved memories
   SessionSyncCursor cursor = 3;
   bool cross_session_recall_triggered = 4;
+  // Zero-based positions in this request's pending_predictions.
+  repeated uint32 validated_prediction_indices = 5;
 }
 
 message AfterTurnKernelRequest {
@@ -641,12 +657,16 @@ message AfterTurnKernelRequest {
   int32 pre_prompt_message_count = 5;
   bool is_heartbeat = 6;
   SessionSyncCursor cursor = 7;
+  // Omitted uses daemon defaults. Zero disables automatic compaction.
+  optional int32 compact_session_token_budget = 8;
 }
 
 message AfterTurnKernelResponse {
   bool ok = 1;
   repeated PredictedContext predictions = 2;
   SessionSyncCursor cursor = 3;
+  // Chain immediately before a cursorless seed appended to existing history.
+  string seed_parent_hash = 4;
 }
 
 message AssembleContextInternalRequest {
